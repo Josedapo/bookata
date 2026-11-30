@@ -10,7 +10,7 @@ export const SITE_NAME = "Bookata";
  * add it, or a placeholder for it, without his say.
  */
 export const LEGAL_OWNER = "Raúl Poveda";
-export const CONTACT_EMAIL = "raulopove@hotmail.com";
+export const CONTACT_EMAIL = "contactojuglar@gmail.com";
 export const LEGAL_UPDATED = "24 de septiembre de 2026";
 
 /**
