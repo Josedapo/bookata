@@ -34,7 +34,10 @@ export function normalisedBuildFile(rel: string): string {
   return fs
     .readFileSync(path.join(APP_DIR, rel), "utf8")
     .replaceAll(id, "<BUILD_ID>")
-    .replaceAll(id.replaceAll("-", "_"), "<BUILD_ID>");
+    .replaceAll(id.replaceAll("-", "_"), "<BUILD_ID>")
+    // Since Next 16.4.6 font and chunk file names change on every build even with identical
+    // source, so the byte layer pins the path shape and leaves the names out.
+    .replace(/\/_next\/static\/(media|chunks)\/[^"'\s\\)]+/g, "/_next/static/$1/<ASSET>");
 }
 
 function readGolden(name: string): unknown {
