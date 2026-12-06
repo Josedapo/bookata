@@ -24,6 +24,16 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Old URLs of books whose title was corrected, so search results and shared links keep working.
+  async redirects() {
+    return [
+      {
+        source: "/libro/los-dectives-zopencos-el-monstruo-del-rio-nesi",
+        destination: "/libro/los-detectives-zopencos-el-monstruo-del-rio-nesi",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
