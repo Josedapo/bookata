@@ -10,15 +10,15 @@ Market language (age + genre combinations, e.g. "libros para niños de 10 a 12 a
 
 ## Who does what
 
-- The product owner edits the site with Claude Code and decides what changes.
+- The product owner maintains the site alone, with Claude Code on Windows, and decides what changes. Joseda no longer edits or pushes.
 - The GitHub repo, the Vercel project, the domain, Google Analytics and Search Console belong to another account (Joseda's). The owner has collaborator access to this repo only. Deploy failure emails go to Joseda: if a push does not appear on bookata.es after a few minutes, tell the owner to ask him.
-- Two people can push to this repo. **Run `git pull` before starting any change**, and push as soon as a change is done and tested, so work never diverges for long.
+- **Run `git pull` before starting any change**, in case the repo changed elsewhere.
 
 ## Deploy
 
 - Pushing to `main` deploys production on Vercel (bookata.es) within a few minutes. There is no staging.
-- To preview a change before it goes live, push it to another branch: Vercel builds a preview URL for it. Merge to `main` when it looks right.
-- Before every push to `main`: `npm run lint` and `npm test` must pass.
+- Changes go straight to `main`. Only for very large changes (a full redesign, etc.) push first to another branch: Vercel builds a preview URL for the owner to review. Merge to `main` when it looks right.
+- Before every push to `main`: show the owner what changes and wait for an explicit yes; `npm run lint` and `npm test` must pass. After it, check that the deploy succeeded and the change is live.
 
 ## Current State
 
@@ -44,6 +44,7 @@ Full setup and detail in `README.md`.
 - `npm run dev`, `npm run build`, `npm run lint` (`eslint .`). `dev` shares `.next/` with the build
 - `npm test`: safety net, about 30 s, offline (build goldens, content extract, data goldens, `build-books.py` golden, Playwright smoke with the consent probe)
 - `npm run test:update` re-pins the goldens. Use it only after a change whose visible output is intended (a new book, a copy change, a design change), never to silence a failure nobody understands
+- On Windows the byte layer (`build-hashes.json`) is skipped: Windows builds are not byte-stable, and production builds on Linux. So `test:update` on Windows cannot re-pin it, and it is stale since commit f3c98bb. On macOS or Linux, check the change and run `npm run test:update` once to re-pin it
 - Python scripts run from the repo's `.venv` (`.venv/bin/python scripts/build-books.py`)
 
 ## Docs
