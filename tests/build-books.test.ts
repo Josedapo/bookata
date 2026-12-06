@@ -11,7 +11,11 @@ import { diffGolden, ROOT } from "./helpers";
  * sections.json (SECTIONS in config.ts) from the committed Excel. Needs a Python with openpyxl
  * (scripts/requirements.txt): by default the repo's own .venv; BK_PYTHON can point to another one.
  */
-const PYTHON = process.env.BK_PYTHON ?? path.join(ROOT, ".venv", "bin", "python");
+const PYTHON =
+  process.env.BK_PYTHON ??
+  (process.platform === "win32"
+    ? path.join(ROOT, ".venv", "Scripts", "python.exe")
+    : path.join(ROOT, ".venv", "bin", "python"));
 
 describe("build-books.py", () => {
   it("reproduces books.json and SECTIONS from the committed Excel", () => {
@@ -32,7 +36,7 @@ describe("build-books.py", () => {
       fs.writeFileSync(path.join(tmp, "src", "data", "books.json"), JSON.stringify(seed));
       const stdout = execFileSync(PYTHON, ["-B", path.join(tmp, "scripts", "build-books.py")], {
         encoding: "utf8",
-        env: { ...process.env, PYTHONHASHSEED: "0" },
+        env: { ...process.env, PYTHONHASHSEED: "0", PYTHONUTF8: "1" },
       });
       // Byte-for-byte: rerunning the script in the repo must leave git clean.
       for (const rel of ["src/data/books.json", "src/data/sections.json"]) {
@@ -40,7 +44,7 @@ describe("build-books.py", () => {
         expect(built === fs.readFileSync(path.join(ROOT, rel), "utf8"), `${rel} differs from the committed file`).toBe(true);
       }
       expect(JSON.parse(fs.readFileSync(path.join(tmp, "src/data/sections.json"), "utf8"))).toEqual(SECTIONS);
-      expect(diffGolden("build-books-stdout.json", { stdout: stdout.split("\n") })).toEqual([]);
+      expect(diffGolden("build-books-stdout.json", { stdout: stdout.split(/\r?\n/) })).toEqual([]);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

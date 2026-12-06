@@ -8,7 +8,7 @@ Product rules and working conventions for Claude Code are in `CLAUDE.md`; produc
 
 ## Setup from scratch
 
-Needs Node.js 22, Python 3.12 or newer, and git, on macOS or Linux.
+Needs Node.js 22, Python 3.12 or newer, and git, on macOS, Linux or Windows.
 
 ```bash
 git clone https://github.com/Josedapo/bookata.git
@@ -19,6 +19,10 @@ python3 -m venv .venv
 .venv/bin/pip install -r scripts/requirements.txt
 npm test
 ```
+
+On Windows (PowerShell) use `python -m venv .venv` and `.venv\Scripts\pip install -r scripts\requirements.txt`,
+and run the Python scripts with `.venv\Scripts\python`. Set `PYTHONUTF8=1` before running them so files
+are read and written as UTF-8.
 
 `npm test` passing means the setup is complete. Then open Claude Code in this folder.
 

@@ -98,7 +98,7 @@ beforeAll(async () => {
   chromium = createRequire(path.join(PW_DIR, "noop.js"))("playwright").chromium;
   const port = await freePort();
   base = `http://localhost:${port}`;
-  server = spawn(path.join(ROOT, "node_modules", ".bin", "next"), ["start", "-p", String(port)], {
+  server = spawn(process.execPath, [path.join(ROOT, "node_modules", "next", "dist", "bin", "next"), "start", "-p", String(port)], {
     cwd: ROOT,
     env: { ...process.env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" },
     stdio: "ignore",

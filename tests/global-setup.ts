@@ -45,7 +45,7 @@ export default async function setup() {
   delete env.NODE_ENV;
   try {
     const code = await new Promise<number | null>((resolve) => {
-      const p = spawn(path.join(root, "node_modules", ".bin", "next"), ["build"], {
+      const p = spawn(process.execPath, [path.join(root, "node_modules", "next", "dist", "bin", "next"), "build"], {
         cwd: root,
         env,
         stdio: ["ignore", "ignore", "inherit"],

@@ -1,0 +1,10 @@
+# Keep LF line endings on every platform: the tests compare files byte for byte.
+* text=auto eol=lf
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
