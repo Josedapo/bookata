@@ -2,7 +2,6 @@ import { spawn, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import net from "node:net";
-import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ROOT } from "./helpers";
@@ -11,10 +10,11 @@ import { ROOT } from "./helpers";
  * Browser smoke on `next start` over the build made by global-setup. Every request that is not to
  * this server is aborted, and so are /_next/image (the optimizer would fetch the cover from Amazon)
  * and /_vercel/ (speed insights exists only on Vercel; next start answers it with an HTML 404).
- * Playwright is not a dependency of the repo: it is loaded from BK_PLAYWRIGHT (default Dieter's,
- * whose Chromium is already in the cache); this test never downloads a browser.
+ * Playwright is a dev dependency of the repo; its Chromium is installed once with
+ * `npx playwright install chromium`. BK_PLAYWRIGHT can point to another node_modules that has it.
+ * This test never downloads a browser.
  */
-const PW_DIR = process.env.BK_PLAYWRIGHT ?? path.join(os.homedir(), ".claude/agents/dieter/node_modules");
+const PW_DIR = process.env.BK_PLAYWRIGHT ?? path.join(ROOT, "node_modules");
 const GA_ID = "G-DBKB5VF49W";
 const PAGES = [
   "/",
@@ -93,7 +93,7 @@ const commands = (page: any) =>
 
 beforeAll(async () => {
   if (!fs.existsSync(path.join(PW_DIR, "playwright"))) {
-    throw new Error(`No Playwright at ${PW_DIR}: set BK_PLAYWRIGHT to a node_modules that has it.`);
+    throw new Error(`No Playwright at ${PW_DIR}: run npm install, or set BK_PLAYWRIGHT to a node_modules that has it.`);
   }
   chromium = createRequire(path.join(PW_DIR, "noop.js"))("playwright").chromium;
   const port = await freePort();

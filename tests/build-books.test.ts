@@ -9,9 +9,9 @@ import { diffGolden, ROOT } from "./helpers";
 /*
  * scripts/build-books.py, run on a temporary copy, must rebuild the committed books.json and
  * sections.json (SECTIONS in config.ts) from the committed Excel. Needs a Python with openpyxl
- * (scripts/requirements.txt); BK_PYTHON points to it.
+ * (scripts/requirements.txt): by default the repo's own .venv; BK_PYTHON can point to another one.
  */
-const PYTHON = process.env.BK_PYTHON ?? path.join(os.homedir(), ".local/share/martin/venv-bookata/bin/python");
+const PYTHON = process.env.BK_PYTHON ?? path.join(ROOT, ".venv", "bin", "python");
 
 describe("build-books.py", () => {
   it("reproduces books.json and SECTIONS from the committed Excel", () => {

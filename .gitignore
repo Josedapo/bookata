@@ -40,3 +40,6 @@ next-env.d.ts
 # Build artifacts from data scripts
 scripts/out/
 .claude/
+
+# Python virtualenv for the data scripts and tests
+.venv/
