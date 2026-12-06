@@ -299,8 +299,9 @@ def write_outputs(books: list[dict], sections: list[dict]) -> None:
         "meta": {"lastUpdated": "2026-07-24", "totalBooks": len(books)},
         "books": books,
     }
-    BOOKS_OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    SECTIONS_OUT.write_text(json.dumps(sections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # newline="\n": LF on every platform (Windows would write CRLF and break the byte-for-byte test).
+    BOOKS_OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    SECTIONS_OUT.write_text(json.dumps(sections, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def print_report(books: list[dict], sections: list[dict], warnings: list[str]) -> None:

@@ -103,10 +103,10 @@ def main() -> None:
 
         # write incrementally so interruptions don't lose progress
         if i % 10 == 0:
-            BOOKS.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+            BOOKS.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
         time.sleep(0.2)
 
-    BOOKS.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    BOOKS.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(f"\nResueltas: {resolved} | sin portada: {miss} | saltadas: {skipped}")
 
 

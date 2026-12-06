@@ -18,7 +18,8 @@ export function walk(dir: string, exts: string[]): string[] {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const p = path.join(d, e.name);
       if (e.isDirectory()) visit(p);
-      else if (exts.some((x) => e.name.endsWith(x))) out.push(path.relative(dir, p));
+      // Golden keys use "/" on every platform (Windows' path.relative returns "\").
+      else if (exts.some((x) => e.name.endsWith(x))) out.push(path.relative(dir, p).split(path.sep).join("/"));
     }
   };
   visit(dir);
