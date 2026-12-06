@@ -45,11 +45,14 @@ function bodyTextHash(html: string): string {
 
 export function extractPage(html: string) {
   const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
-  const meta: Record<string, string> = {};
+  const found: Record<string, string> = {};
   for (const m of tags(html, "meta")) {
     const key = m.name ?? m.property;
-    if (key && "content" in m) meta[key] = m.content;
+    if (key && "content" in m) found[key] = m.content;
   }
+  // Sorted by name: tag order changes nothing for a reader or a search engine, and Next does not
+  // place next-size-adjust in the same spot on every platform.
+  const meta = Object.fromEntries(Object.entries(found).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
   const links = tags(html, "link")
     .filter((l) => ["canonical", "alternate", "icon", "apple-touch-icon"].includes(l.rel))
     .map((l) => `${l.rel} ${l.href}${l.hreflang ? ` ${l.hreflang}` : ""}`);

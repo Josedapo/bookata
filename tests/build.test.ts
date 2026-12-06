@@ -35,7 +35,13 @@ describe("build output", () => {
     expect(diff).toEqual([]);
   });
 
-  it("matches the pinned bytes of every page, RSC payload and route body", () => {
+  it("matches the pinned bytes of every page, RSC payload and route body", ({ skip }) => {
+    // Two Windows builds of the same code are not byte-identical, and production builds on Linux
+    // (Vercel): the byte layer only runs on macOS and Linux. The content layer above still runs.
+    skip(
+      process.platform === "win32",
+      "byte layer skipped on Windows: its build is not byte-stable; run npm test on macOS or Linux to check bytes",
+    );
     const hashes: Record<string, string> = {};
     for (const f of files) hashes[f] = sha256(normalisedBuildFile(f));
     const diff = diffGolden("build-hashes.json", hashes);
