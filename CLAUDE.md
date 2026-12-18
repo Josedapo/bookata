@@ -4,14 +4,12 @@ Answer the product owner in Spanish. Keep replies short and concrete.
 
 ## Project Overview
 
-Bookata (bookata.es) is a curated children's and young adult book recommendation website with a visual, Netflix-style catalogue, for Spanish-speaking parents looking for the right book for their child's age and interests. Parents arrive via search, browse by age range and genre, read curated recommendations, and buy through Amazon affiliate links. No user accounts, no friction.
-
-Market language (age + genre combinations, e.g. "libros para niños de 10 a 12 años") is the search entry point.
+Bookata (bookata.es): curated children's and young adult book recommendations site for Spanish-speaking parents, Amazon affiliate links, no accounts.
 
 ## Who does what
 
 - The product owner maintains the site alone, with Claude Code on Windows, and decides what changes. Joseda no longer edits or pushes.
-- The GitHub repo, the Vercel project, the domain, Google Analytics and Search Console belong to another account (Joseda's). The owner has collaborator access to this repo only. Deploy failure emails go to Joseda: if a push does not appear on bookata.es after a few minutes, tell the owner to ask him.
+- The GitHub repo, the Vercel project, the domain, Google Analytics belong to another account (Joseda's). The owner has collaborator access to this repo only. Deploy failure emails go to Joseda: if a push does not appear on bookata.es after a few minutes, tell the owner to ask him.
 - **Run `git pull` before starting any change**, in case the repo changed elsewhere.
 
 ## Deploy
@@ -20,11 +18,10 @@ Market language (age + genre combinations, e.g. "libros para niños de 10 a 12 a
 - Changes go straight to `main`. Only for very large changes (a full redesign, etc.) push first to another branch: Vercel builds a preview URL for the owner to review. Merge to `main` when it looks right.
 - Before every push to `main`: show the owner what changes and wait for an explicit yes; `npm run lint` and `npm test` must pass. After it, check that the deploy succeeded and the change is live.
 
-## Current State
+## Analytics and consent
 
 - **Analytics:** GA4 id `G-DBKB5VF49W` is committed in `src/lib/analytics.ts` and used whenever `NEXT_PUBLIC_GA_ID` is unset; set the variable only to point a build at another property (staging).
 - **Consent Mode basic mode, never advanced.** gtag.js is only downloaded after Aceptar in `ConsentBanner`; calls made before are held and replayed after consent and config (`src/app/layout.tsx`). Advanced mode's cookieless pings fail the AEPD reading of EDPB guidelines 2/2023.
-- Legal pages (aviso legal, privacidad, cookies) name the site owner; the NIF is still pending.
 
 ## Tech Stack
 
