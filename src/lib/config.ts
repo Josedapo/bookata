@@ -116,7 +116,7 @@ export const AGE_GROUPS: AgeGroup[] = [
     lead:
       "A los 16-18 años ya leen casi como adultos y eligen ellos.",
     guidance:
-      "Novelas largas y tramas más maduras: fantasía épica, romance intenso, thriller psicológico. A esta edad eligen ellos, así que conviene mirar antes el tema que la dificultad: algunos títulos tratan la violencia o las relaciones de forma más explícita que los de franjas anteriores.",
+      "Novelas largas y tramas más maduras: fantasía épica, romance intenso, thriller psicológico y los primeros grandes clásicos. A esta edad eligen ellos, así que conviene mirar antes el tema que la dificultad: algunos títulos tratan la violencia o las relaciones de forma más explícita que los de franjas anteriores.",
     description:
       "Libros para adolescentes de 16 a 18 años: novelas con tramas más maduras. Fantasía épica, romance intenso y suspense para lectores a un paso de la literatura adulta.",
   },

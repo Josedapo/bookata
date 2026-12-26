@@ -1,7 +1,7 @@
 {
   "meta": {
     "lastUpdated": "2026-07-24",
-    "totalBooks": 243
+    "totalBooks": 264
   },
   "books": [
     {
@@ -3774,6 +3774,27 @@
       "slug": "cuaderno-de-naturaleza"
     },
     {
+      "id": "sophie-foster-la-guardiana-de-las-ciudades-perdidas",
+      "title": "Sophie Foster. La guardiana de las ciudades perdidas",
+      "author": "Shannon Messenger",
+      "isbn": "9788420459516",
+      "ageRange": [
+        "12-14"
+      ],
+      "genres": [
+        "fantasia",
+        "aventuras"
+      ],
+      "sections": [
+        "12-14--no-podras-dejar-de-leerlos"
+      ],
+      "synopsis": "Sophie tiene doce años, va varios cursos adelantada y guarda un secreto: oye lo que piensan los demás. Un día conoce a Fitz, un chico que también puede hacerlo, y descubre por qué nunca ha encajado: no es humana. Tendrá que dejar a su familia y empezar de cero en un mundo oculto de elfos, donde alguien sabe quién es ella en realidad y hay quien la quiere muerta",
+      "hook": "Porque junta lo que más engancha a esta edad: una escuela con asignaturas imposibles, poderes, amigos de los que uno quiere tener y un misterio que crece en cada capítulo. Sophie es valiente sin dejar de tener dudas. Y es el comienzo de una saga larga, perfecta para quien no quiere que se acabe.",
+      "amazonUrl": "https://www.amazon.es/dp/8420459518?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8420459518.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "sophie-foster-la-guardiana-de-las-ciudades-perdidas"
+    },
+    {
       "id": "mentira",
       "title": "Mentira",
       "author": "Care Santos",
@@ -3961,6 +3982,27 @@
       "amazonUrl": "https://amzn.to/4vwe866",
       "coverUrl": "https://m.media-amazon.com/images/P/8416396841.01._SCLZZZZZZZ_SX500_.jpg",
       "slug": "corazon-de-tinta"
+    },
+    {
+      "id": "warcross",
+      "title": "Warcross",
+      "author": "Marie Lu",
+      "isbn": "9788416858309",
+      "ageRange": [
+        "12-14"
+      ],
+      "genres": [
+        "aventuras",
+        "misterio"
+      ],
+      "sections": [
+        "12-14--mas-adictivos-que-una-pantalla"
+      ],
+      "synopsis": "Medio planeta está enganchado a Warcross, un juego de realidad virtual. Emika Chen, una joven hacker que no llega a pagar el alquiler, se cuela en la final inaugural del campeonato y, por error, aparece en la partida delante de todo el mundo. En lugar de denunciarla, el creador del juego le ofrece un trabajo: participar como infiltrada y descubrir a un intruso muy peligroso",
+      "hook": "Porque es como estar dentro del videojuego: equipos, estrategia, trampas y un Tokio lleno de luces y pantallas. Emika es ingeniosa y decidida, la acción no para y detrás del juego hay una conspiración con más de un giro. Ideal para quienes dicen que prefieren jugar a leer.",
+      "amazonUrl": "https://www.amazon.es/dp/8416858306?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8416858306.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "warcross"
     },
     {
       "id": "la-ciudad-de-la-carpa-bailarina",
@@ -4677,6 +4719,26 @@
       "slug": "en-la-cabeza-de-sherlock-holmes"
     },
     {
+      "id": "asesinato-en-el-orient-express",
+      "title": "Asesinato en el Orient Express",
+      "author": "Agatha Christie",
+      "isbn": "9788467052985",
+      "ageRange": [
+        "14-16"
+      ],
+      "genres": [
+        "misterio"
+      ],
+      "sections": [
+        "14-16--imposible-dejar-de-leerlos"
+      ],
+      "synopsis": "La nieve detiene al Orient Express en mitad de la noche. Por la mañana, un pasajero aparece muerto en su compartimento, cerrado por dentro. Nadie ha podido subir ni bajar del tren, así que el culpable sigue a bordo. Hércules Poirot, que viajaba por casualidad, tiene unas horas para interrogar a todos y averiguar quién miente",
+      "hook": "Porque es un juego entre la autora y el lector: las mismas pistas, los mismos sospechosos y un final que casi nadie adivina. Los capítulos son cortos, cada pasajero esconde algo y Poirot es un detective presumido y genial. La mejor manera de descubrir a Agatha Christie.",
+      "amazonUrl": "https://www.amazon.es/dp/8467052988?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8467052988.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "asesinato-en-el-orient-express"
+    },
+    {
       "id": "el-principe-de-la-niebla",
       "title": "El príncipe de la niebla",
       "author": "Carlos Ruiz Zafón",
@@ -5143,7 +5205,7 @@
       "synopsis": "Es el primer libro de la saga Empíreo y sigue a Violet Sorrengail, una joven frágil, estudiosa y nada preparada —en apariencia— para convertirse en jinete de dragón. Su madre, la temida general Sorrengail, la obliga a entrar en el Basgiath, la academia militar más brutal del reino, donde solo sobreviven los más fuertes y astutos. Allí, Violet deberá enfrentarse a pruebas letales, rivales que desean verla caer y dragones que no se vinculan con cualquiera. En medio de todo esto aparece Xaden Riorson, un líder rebelde tan peligroso como magnético, cuya relación con Violet es una mezcla explosiva de tensión, desconfianza y atracción",
       "hook": "Porque es una fantasía adictiva, intensa y emocional. Los lectores conectan con Violet por su vulnerabilidad, su inteligencia y su evolución constante; disfrutan del ritmo trepidante, de los giros que dejan sin aliento y, por supuesto, de la química ardiente entre Violet y Xaden. La autora combina romance, acción y conspiraciones en un equilibrio que engancha desde la primera página y deja con ganas de lanzarse de inmediato al siguiente volumen.",
       "amazonUrl": "https://amzn.to/4uFv75u",
-      "coverUrl": "https://m.media-amazon.com/images/P/8408279998.01._SCLZZZZZZZ_SX300_.jpg",
+      "coverUrl": "https://m.media-amazon.com/images/P/8408279998.01._SCLZZZZZZZ_SX500_.jpg",
       "slug": "alas-de-sangre"
     },
     {
@@ -5166,6 +5228,380 @@
       "amazonUrl": "https://amzn.to/4v4gYj3",
       "coverUrl": "https://m.media-amazon.com/images/P/B0B2TTVQK2.01._SCLZZZZZZZ_SX500_.jpg",
       "slug": "damian-un-secreto-oscuro-y-perverso"
+    },
+    {
+      "id": "trenza-del-mar-esmeralda",
+      "title": "Trenza del mar Esmeralda",
+      "author": "Brandon Sanderson",
+      "isbn": "9788418037818",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "fantasia",
+        "aventuras"
+      ],
+      "sections": [
+        "16-18--lecturas-intensas-para-los-mayores"
+      ],
+      "synopsis": "Trenza vive en una isla diminuta, colecciona tazas y está enamorada de Charlie, el hijo del duque. Cuando a él se lo llevan lejos y cae en manos de una hechicera, ella decide ir a buscarlo. Para eso tendrá que cruzar un mar que no es de agua, sino de esporas verdes que pueden matar en un instante, y arreglárselas en un barco de piratas",
+      "hook": "Porque es un cuento de hadas para mayores, con una heroína que resuelve los problemas pensando y siendo amable. El narrador es divertidísimo, el mundo no se parece a ningún otro y la historia empieza y acaba en un solo libro. Si les gustó Nacidos de la bruma, aquí descubrirán al Sanderson más tierno.",
+      "amazonUrl": "https://www.amazon.es/dp/8418037814?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8418037814.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "trenza-del-mar-esmeralda"
+    },
+    {
+      "id": "el-senor-de-los-anillos-1-la-comunidad-del-anillo",
+      "title": "El Señor de los Anillos 1. La Comunidad del Anillo",
+      "author": "J. R. R. Tolkien",
+      "isbn": "9788445013557",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "fantasia",
+        "aventuras"
+      ],
+      "sections": [
+        "16-18--lecturas-intensas-para-los-mayores"
+      ],
+      "synopsis": "Frodo, un hobbit tranquilo, hereda de su tío Bilbo un anillo que resulta ser el arma más peligrosa del mundo. Su antiguo dueño, el Señor Oscuro, lo está buscando. Para destruirlo hay que llevarlo hasta el corazón de su reino, y Frodo emprende el viaje junto a ocho compañeros: hobbits, hombres, un elfo, un enano y el mago Gandalf",
+      "hook": "Porque casi toda la fantasía que han leído sale de aquí. Pide un poco de paciencia al principio y la devuelve con creces: amistad, valentía, paisajes inolvidables y la sensación de estar en un mundo que existe de verdad. A los dieciséis años es el momento perfecto para entrar en la Tierra Media. Es el primero de tres libros.",
+      "amazonUrl": "https://www.amazon.es/dp/8445013556?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8445013556.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-senor-de-los-anillos-1-la-comunidad-del-anillo"
+    },
+    {
+      "id": "el-sabueso-de-los-baskerville",
+      "title": "El sabueso de los Baskerville",
+      "author": "Arthur Conan Doyle",
+      "isbn": "9788420665689",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "misterio",
+        "aventuras"
+      ],
+      "sections": [
+        "16-18--misterios-para-no-dormir"
+      ],
+      "synopsis": "Sobre la familia Baskerville pesa una leyenda: un perro monstruoso persigue a sus herederos por el páramo. Cuando sir Charles aparece muerto y junto a él se encuentran las huellas de un perro gigantesco, el doctor Watson viaja a la mansión para proteger al último de la familia, mientras Sherlock Holmes investiga a su manera",
+      "hook": "Porque es el mejor caso largo de Sherlock Holmes: niebla, aullidos en la noche, vecinos que esconden algo y la duda de si la explicación será de este mundo. Es breve, tiene mucho ambiente y permite jugar a deducir antes que Holmes. Perfecto para quien solo lo conoce por las series y las películas.",
+      "amazonUrl": "https://www.amazon.es/dp/8420665681?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8420665681.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-sabueso-de-los-baskerville"
+    },
+    {
+      "id": "la-mujer-de-blanco",
+      "title": "La mujer de blanco",
+      "author": "Wilkie Collins",
+      "isbn": "9788491819554",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "misterio",
+        "amor"
+      ],
+      "sections": [
+        "16-18--misterios-para-no-dormir"
+      ],
+      "synopsis": "Una noche, camino de Londres, el joven profesor de dibujo Walter Hartright se cruza con una mujer vestida de blanco que huye de alguien. Poco después entra a trabajar en una casa donde conoce a Laura, que se parece a ella de un modo asombroso. Alrededor de las dos hay un secreto, una herencia y un conde encantador del que no conviene fiarse",
+      "hook": "Porque es una de las primeras novelas de misterio y conserva intacta la intriga. La cuentan varios personajes, como si fueran testigos en un juicio, y hay que ir uniendo sus versiones. Marian, valiente y lista, y el conde Fosco, un malvado inolvidable, valen por sí solos la lectura. Es larga: ideal para unas vacaciones.",
+      "amazonUrl": "https://www.amazon.es/dp/849181955X?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/849181955X.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "la-mujer-de-blanco"
+    },
+    {
+      "id": "el-extrano-caso-del-doctor-jekyll-y-el-senor-hyde",
+      "title": "El extraño caso del doctor Jekyll y el señor Hyde",
+      "author": "Robert Louis Stevenson",
+      "isbn": "9788491057215",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "misterio",
+        "fantasia"
+      ],
+      "sections": [
+        "16-18--misterios-para-no-dormir"
+      ],
+      "synopsis": "El abogado Utterson está preocupado por su amigo, el respetado doctor Jekyll: ha dejado todos sus bienes a un tal Hyde, un hombre desagradable y violento al que nadie conoce bien. Utterson empieza a investigar qué une a dos personas tan distintas, y la respuesta está encerrada en el laboratorio del doctor",
+      "hook": "Porque todos creen saber cómo termina y, aun así, sorprende leerlo. Es muy corto, tiene el ambiente del Londres de las farolas y la niebla, y plantea algo que a esta edad interesa mucho: si dentro de cada uno conviven dos personas. Una forma estupenda de estrenarse con los clásicos del misterio.",
+      "amazonUrl": "https://www.amazon.es/dp/8491057218?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8491057218.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-extrano-caso-del-doctor-jekyll-y-el-senor-hyde"
+    },
+    {
+      "id": "el-misterio-del-cuarto-amarillo",
+      "title": "El misterio del cuarto amarillo",
+      "author": "Gaston Leroux",
+      "isbn": "9788491048039",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "misterio"
+      ],
+      "sections": [
+        "16-18--misterios-para-no-dormir"
+      ],
+      "synopsis": "La señorita Stangerson aparece malherida en su habitación, cerrada por dentro y con rejas en la ventana. Su padre estaba al otro lado de la puerta y no vio salir a nadie. ¿Por dónde escapó el agresor? Un detective famoso y Rouletabille, un periodista de dieciocho años, compiten por averiguarlo",
+      "hook": "Porque es el gran misterio de habitación cerrada: todas las pistas están a la vista y parece imposible. El protagonista tiene casi la edad de los lectores, es descarado y piensa más rápido que la policía. Lo escribió el autor de El fantasma de la ópera, y la solución es de las que hacen volver atrás para comprobarla.",
+      "amazonUrl": "https://www.amazon.es/dp/8491048030?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8491048030.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-misterio-del-cuarto-amarillo"
+    },
+    {
+      "id": "fahrenheit-451",
+      "title": "Fahrenheit 451",
+      "author": "Ray Bradbury",
+      "isbn": "9788466356718",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "fantasia",
+        "valores"
+      ],
+      "sections": [
+        "16-18--futuros-que-dan-que-pensar"
+      ],
+      "synopsis": "Guy Montag es bombero, pero en su mundo los bomberos no apagan incendios: queman libros, porque leer está prohibido. Le gusta su trabajo hasta que una vecina, Clarisse, le pregunta si es feliz. A partir de ahí empieza a fijarse en todo lo que no funciona, y una noche se lleva a casa uno de los libros que debía quemar",
+      "hook": "Porque es corto, rápido y muy visual, y plantea algo que entienden enseguida: qué pasa cuando la gente prefiere las pantallas a pensar. Se escribió en 1953 y acierta en cosas que hoy nos rodean. Es una buena primera distopía clásica, y un argumento estupendo para hablar de por qué leemos.",
+      "amazonUrl": "https://www.amazon.es/dp/8466356711?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8466356711.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "fahrenheit-451"
+    },
+    {
+      "id": "yo-robot",
+      "title": "Yo, robot",
+      "author": "Isaac Asimov",
+      "isbn": "9788435018364",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "fantasia",
+        "misterio"
+      ],
+      "sections": [
+        "16-18--futuros-que-dan-que-pensar"
+      ],
+      "synopsis": "Los robots de Asimov obedecen tres leyes: no hacer daño a los humanos, obedecerlos y protegerse a sí mismos. Parece sencillo, pero la doctora Susan Calvin, experta en psicología de robots, sabe que no lo es. En estos relatos recuerda los casos más extraños: robots que mienten, que dudan o que creen saber más que quienes los fabricaron",
+      "hook": "Porque se escribió hace más de setenta años y habla de lo que hoy discutimos sobre la inteligencia artificial. Cada relato es un enigma de lógica que se resuelve en pocas páginas, así que se puede leer a ratos. Gustará a los que disfrutan con la ciencia y los rompecabezas, y da para buenas conversaciones.",
+      "amazonUrl": "https://www.amazon.es/dp/8435018369?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8435018369.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "yo-robot"
+    },
+    {
+      "id": "la-guerra-de-los-mundos",
+      "title": "La guerra de los mundos",
+      "author": "H. G. Wells",
+      "isbn": "9788491052371",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "fantasia",
+        "aventuras"
+      ],
+      "sections": [
+        "16-18--futuros-que-dan-que-pensar"
+      ],
+      "synopsis": "Un cilindro caído del cielo se abre en un campo cerca de Londres. Al principio acuden curiosos; después, las máquinas de los marcianos empiezan a avanzar y nada puede detenerlas. Un hombre corriente cuenta cómo intenta sobrevivir y reunirse con su mujer mientras el país entero huye",
+      "hook": "Porque todas las invasiones extraterrestres del cine nacen de esta novela. Se escribió en el siglo XIX y mantiene el pulso de una película: corta, tensa y contada por alguien que no es ningún héroe. Además deja una buena pregunta: qué sentiríamos si alguien más poderoso nos tratara como nosotros hemos tratado a otros.",
+      "amazonUrl": "https://www.amazon.es/dp/8491052372?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8491052372.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "la-guerra-de-los-mundos"
+    },
+    {
+      "id": "veinte-mil-leguas-de-viaje-submarino",
+      "title": "Veinte mil leguas de viaje submarino",
+      "author": "Julio Verne",
+      "isbn": "9788491052555",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "aventuras",
+        "fantasia"
+      ],
+      "sections": [
+        "16-18--futuros-que-dan-que-pensar"
+      ],
+      "synopsis": "Algo enorme está atacando barcos en todos los océanos. El profesor Aronnax, su criado Conseil y el arponero Ned Land salen a darle caza y descubren que no es un monstruo, sino un submarino, el Nautilus. Su dueño, el misterioso capitán Nemo, los acoge a bordo con una condición: no podrán marcharse nunca",
+      "hook": "Porque Verne imaginó un submarino así cuando todavía parecía imposible. Hay bosques bajo el mar, calamares gigantes y ciudades hundidas, pero lo que más engancha es Nemo, un genio que ha roto con el mundo y no quiere explicar por qué. A esta edad se aprecia mucho más que en las versiones infantiles.",
+      "amazonUrl": "https://www.amazon.es/dp/8491052550?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8491052550.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "veinte-mil-leguas-de-viaje-submarino"
+    },
+    {
+      "id": "orgullo-y-prejuicio",
+      "title": "Orgullo y prejuicio",
+      "author": "Jane Austen",
+      "isbn": "9788491050018",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "amor",
+        "valores"
+      ],
+      "sections": [
+        "16-18--clasicos-que-se-leen-de-un-tiron"
+      ],
+      "synopsis": "La señora Bennet tiene cinco hijas y un solo objetivo: casarlas bien. Elizabeth, la segunda, no piensa casarse con nadie a quien no quiera, y menos con el señor Darcy, rico, serio y maleducado, que la desprecia la primera vez que la ve. Los dos se equivocan el uno con el otro, y les costará reconocerlo",
+      "hook": "Porque de aquí vienen casi todas las historias de amor entre dos que empiezan llevándose mal. Elizabeth es irónica, inteligente y no se calla, y los diálogos tienen más chispa que muchos de hoy. Es un clásico que se lee sonriendo, perfecto para quienes disfrutan con el romance y quieren dar un paso más.",
+      "amazonUrl": "https://www.amazon.es/dp/8491050019?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8491050019.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "orgullo-y-prejuicio"
+    },
+    {
+      "id": "rebelion-en-la-granja",
+      "title": "Rebelión en la granja",
+      "author": "George Orwell",
+      "isbn": "9788499890951",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "valores",
+        "aventuras"
+      ],
+      "sections": [
+        "16-18--clasicos-que-se-leen-de-un-tiron"
+      ],
+      "synopsis": "Los animales de una granja, hartos de trabajar para un dueño que los maltrata, se rebelan y lo echan. A partir de ahora todos serán iguales y se gobernarán solos. Pero los cerdos, que son los más listos, empiezan a quedarse con la leche y las manzanas, y las normas que habían acordado entre todos van cambiando sin que nadie sepa cómo",
+      "hook": "Porque en poco más de cien páginas explica cómo se pierde la libertad mejor que muchos libros de historia. Se lee como una fábula, se entiende a la primera y enfada, que es justo lo que busca. Es un clásico ideal para comentar en casa o en clase, y para aprender a desconfiar de quien cambia las reglas.",
+      "amazonUrl": "https://www.amazon.es/dp/8499890954?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8499890954.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "rebelion-en-la-granja"
+    },
+    {
+      "id": "el-viejo-y-el-mar",
+      "title": "El viejo y el mar",
+      "author": "Ernest Hemingway",
+      "isbn": "9788499897677",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "aventuras",
+        "valores"
+      ],
+      "sections": [
+        "16-18--clasicos-que-se-leen-de-un-tiron"
+      ],
+      "synopsis": "Santiago, un viejo pescador cubano, lleva ochenta y cuatro días sin pescar nada. Solo Manolín, un muchacho que lo admira, sigue creyendo en él. Una mañana sale solo mar adentro y pica un pez enorme, más grande que su barca. Empieza entonces una lucha de varios días entre los dos",
+      "hook": "Porque con un hombre, una barca y un pez consigue una de las aventuras más emocionantes que existen. Las frases son sencillas y el libro es muy corto, así que no asusta a nadie. Habla de no rendirse, de la dignidad y de lo que de verdad significa ganar o perder. Se termina en una tarde y se recuerda siempre.",
+      "amazonUrl": "https://www.amazon.es/dp/8499897673?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8499897673.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-viejo-y-el-mar"
+    },
+    {
+      "id": "el-camino",
+      "title": "El camino",
+      "author": "Miguel Delibes",
+      "isbn": "9788423353842",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "valores"
+      ],
+      "sections": [
+        "16-18--clasicos-que-se-leen-de-un-tiron"
+      ],
+      "synopsis": "Daniel, el Mochuelo, tiene once años y al día siguiente se marcha del pueblo a estudiar a la ciudad, porque su padre quiere que progrese. Esa noche no puede dormir y va recordando su vida en el valle: las correrías con sus amigos Roque y Germán, los vecinos, el primer amor y también la primera gran tristeza",
+      "hook": "Porque hace reír y emociona con muy poco. Los personajes tienen motes inolvidables y Delibes escribe con una claridad que se agradece. A los dieciséis o diecisiete años, cuando toca decidir qué estudiar y quizá marcharse de casa, la pregunta de Daniel se entiende muy bien: si progresar es siempre lo mejor.",
+      "amazonUrl": "https://www.amazon.es/dp/8423353842?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8423353842.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-camino"
+    },
+    {
+      "id": "el-mundo-de-sofia",
+      "title": "El mundo de Sofía",
+      "author": "Jostein Gaarder",
+      "isbn": "9788498414516",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "educativo",
+        "misterio"
+      ],
+      "sections": [
+        "16-18--historias-que-cambian-la-mirada"
+      ],
+      "synopsis": "Sofía está a punto de cumplir quince años cuando encuentra en el buzón una nota con una pregunta: «¿Quién eres?». Después llegan más cartas, y con ellas un curso de filosofía escrito por un desconocido. Mientras aprende qué pensaban Sócrates, Descartes o Kant, empieza a sospechar que en su propia vida hay algo muy raro",
+      "hook": "Porque explica la historia de la filosofía dentro de una novela de misterio, y las dos cosas funcionan. Es una ayuda estupenda para quien estudia filosofía en Bachillerato, y un regalo para quien no deja de preguntarse el porqué de todo. Es largo, pero se puede leer poco a poco, carta a carta.",
+      "amazonUrl": "https://www.amazon.es/dp/8498414512?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8498414512.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-mundo-de-sofia"
+    },
+    {
+      "id": "84-charing-cross-road",
+      "title": "84, Charing Cross Road",
+      "author": "Helene Hanff",
+      "isbn": "9788433960160",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "valores"
+      ],
+      "sections": [
+        "16-18--historias-que-cambian-la-mirada"
+      ],
+      "synopsis": "En 1949, Helene, una escritora de Nueva York con poco dinero y mucho carácter, escribe a una librería de Londres para pedir unos libros antiguos. Le contesta Frank Doel, un librero muy correcto. Las cartas van y vienen durante veinte años, y lo que empezó siendo un pedido se convierte en una amistad entre personas que nunca se han visto",
+      "hook": "Porque son cartas reales y parecen una novela. Helene es graciosa y descarada, Frank va perdiendo la seriedad poco a poco, y el lector acaba sintiéndose parte de la librería. Se lee en una tarde. Encantará a quienes aman los libros y a quienes tienen amigos a los que solo conocen por escrito.",
+      "amazonUrl": "https://www.amazon.es/dp/8433960164?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8433960164.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "84-charing-cross-road"
+    },
+    {
+      "id": "arrugas",
+      "title": "Arrugas",
+      "author": "Paco Roca",
+      "isbn": "9788496815391",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "comic",
+        "valores"
+      ],
+      "sections": [
+        "16-18--historias-que-cambian-la-mirada"
+      ],
+      "synopsis": "Emilio, un antiguo director de banco, llega a una residencia de ancianos porque empieza a fallarle la memoria. Allí comparte habitación con Miguel, un argentino pícaro que se las sabe todas. Cuando Emilio descubre que tiene alzhéimer, Miguel y sus compañeros se las ingenian para que nadie lo note y no lo lleven a la planta de arriba",
+      "hook": "Porque habla de la vejez con ternura y con mucho humor, y es imposible no pensar en los propios abuelos. Ganó el Premio Nacional del Cómic y tiene una película de animación. Se lee en una hora, pero se queda mucho tiempo. Muy buena opción para quien piensa que un cómic no puede emocionar.",
+      "amazonUrl": "https://www.amazon.es/dp/8496815390?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8496815390.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "arrugas"
+    },
+    {
+      "id": "el-hombre-que-plantaba-arboles",
+      "title": "El hombre que plantaba árboles",
+      "author": "Jean Giono",
+      "isbn": "9788415945338",
+      "ageRange": [
+        "16-18"
+      ],
+      "genres": [
+        "valores"
+      ],
+      "sections": [
+        "16-18--historias-que-cambian-la-mirada"
+      ],
+      "synopsis": "Un joven que recorre a pie una región seca y abandonada de los Alpes conoce a Elzéard Bouffier, un pastor que vive solo y planta cada día cien bellotas. No espera nada a cambio ni se lo cuenta a nadie. Pasan los años y dos guerras, y cada vez que el joven regresa, el paisaje ha cambiado un poco más",
+      "hook": "Porque demuestra en muy pocas páginas lo que puede conseguir una sola persona con paciencia. Es un relato sereno y esperanzador, escrito mucho antes de que se hablara de ecología. Perfecto para leer de una sentada, para regalar y para quien dice que no puede hacer nada por cambiar el mundo.",
+      "amazonUrl": "https://www.amazon.es/dp/8415945337?tag=bookata-21",
+      "coverUrl": "https://m.media-amazon.com/images/P/8415945337.01._SCLZZZZZZZ_SX500_.jpg",
+      "slug": "el-hombre-que-plantaba-arboles"
     }
   ]
 }

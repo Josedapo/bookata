@@ -55,7 +55,7 @@ Visual catalog of children's and young adult books browsable by age range and li
 
 ## Sections — curated collections (per age range)
 
-Books are grouped into editorial sections displayed as carousels on age pages. Sections are **curated per age range** (66 total across the 7 ranges, e.g. "Mucho más que fútbol" in 8-10, "Si les gustan los videojuegos" in 8-10/10-12, "Las novelas gráficas de las que todo el mundo habla" in 14-16). Each section id is `{age}--{slug}` and carries an `order` that preserves the curation order from the Excel.
+Books are grouped into editorial sections displayed as carousels on age pages. Sections are **curated per age range** (70 total across the 7 ranges, e.g. "Mucho más que fútbol" in 8-10, "Si les gustan los videojuegos" in 8-10/10-12, "Las novelas gráficas de las que todo el mundo habla" in 14-16). Each section id is `{age}--{slug}` and carries an `order` that preserves the curation order from the Excel.
 
 Source of truth: `SECTIONS` in `bookata-app/src/lib/config.ts` (regenerate from `scripts/out/sections.json` after re-running `build-books.py`). Age pages render only the sections for their age, in `order`, that have at least one book.
 

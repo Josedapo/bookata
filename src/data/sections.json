@@ -460,5 +460,33 @@
     "slug": "lecturas-intensas-para-los-mayores",
     "ageRange": "16-18",
     "order": 0
+  },
+  {
+    "id": "16-18--misterios-para-no-dormir",
+    "label": "Misterios para no dormir",
+    "slug": "misterios-para-no-dormir",
+    "ageRange": "16-18",
+    "order": 1
+  },
+  {
+    "id": "16-18--futuros-que-dan-que-pensar",
+    "label": "Futuros que dan que pensar",
+    "slug": "futuros-que-dan-que-pensar",
+    "ageRange": "16-18",
+    "order": 2
+  },
+  {
+    "id": "16-18--clasicos-que-se-leen-de-un-tiron",
+    "label": "Clásicos que se leen de un tirón",
+    "slug": "clasicos-que-se-leen-de-un-tiron",
+    "ageRange": "16-18",
+    "order": 3
+  },
+  {
+    "id": "16-18--historias-que-cambian-la-mirada",
+    "label": "Historias que cambian la mirada",
+    "slug": "historias-que-cambian-la-mirada",
+    "ageRange": "16-18",
+    "order": 4
   }
 ]
