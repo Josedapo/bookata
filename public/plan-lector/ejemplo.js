@@ -34,13 +34,14 @@ const L=[
  ['El Superzorro',[['Mateo',7.9,'El zorro es más listo que todos los granjeros.']]],
  ['Anna Kadabra',[['Valeria',8.3,'Magia, mascotas y risas. ¡Quiero el siguiente!']]],
  ['El principito',[['Irene',8.9,'Hay que leerlo despacio para entenderlo bien.']]]];
+// Los nombres de arriba solo distinguen a once lectores inventados; en la web firma un personaje
+const QUIEN=['Lucía','Hugo','Valeria','Mateo','Noa','Leo','Carmen','Adrián','Irene','Samuel','Aitana'];
 export const ejemplo={
-  nombres:['Miguel Ángel','Lucía','Hugo','Valeria','Mateo','Noa','Leo','Carmen','Adrián','Irene','Samuel','Aitana'],
-  llena(c,{ficha,CATALOGO,PREGUNTAS,nivel=2}){
-    let n=0;const al=x=>c.alumnos.find(a=>a.nombre===x).id;
-    const mete=(b,l,estado)=>{ficha(c,b);if(!c.reco.includes(b.id))c.libros.push({id:b.id,estado});for(const [q,nota,op,avisos=[]] of l){const r=(nivel>2?R2:R)[n%4],p=[[0,1],[2,8],[5,3],[7,6]][n%4];c.resp.push({id:'e'+n++,al:al(q),libro:b.id,nota,op,opE:'ok',avisos:avisos.map(al),qs:p.map((k,i)=>[PREGUNTAS[k],r[i]]),f:Date.now()})}};
+  llena(c,{personajes,ficha,CATALOGO,PREGUNTAS,nivel=2}){
+    let n=0;const per=x=>personajes[QUIEN.indexOf(x)*11%30][0];
+    const mete=(b,l,estado)=>{ficha(c,b);if(!c.reco.includes(b.id))c.libros.push({id:b.id,estado});for(const [q,nota,op,avisos=[]] of l){const r=(nivel>2?R2:R)[n%4],p=[[0,1],[2,8],[5,3],[7,6]][n%4];c.resp.push({id:'e'+n++,per:per(q),libro:b.id,nota,op,opE:op&&estado==='pend'?'pend':'ok',avisos,qs:p.map((k,i)=>[PREGUNTAS[k],r[i]]),f:Date.now()})}};
     const tope=c.min+([3,2,0,1,1][nivel]);for(const [t,l] of nivel===0?LI:nivel>2?LE:L){const b=CATALOGO.find(x=>x.title.startsWith(t));if(b)mete(b,l,b.edad<=tope?'ok':'pend');else console.warn('Falta en el catálogo:',t)}
     if(nivel>1)mete(CATALOGO.find(x=>x.title==='Alas de sangre'),[['Hugo',8,'Los dragones son lo mejor.']],'pend');
     mete({id:'m1',title:'El misterio del faro apagado',author:'Título inventado',cover:null},[['Irene',7.5,'']],'pend');
-    const m=c.resp.find(r=>r.op.startsWith('Son unos marranos'));if(m)m.avisos=[al('Carmen')];
+    const m=c.resp.find(r=>r.op.startsWith('Son unos marranos'));if(m)m.avisos=[1];
   }};

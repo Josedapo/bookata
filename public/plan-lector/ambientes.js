@@ -1,5 +1,5 @@
 // Un ambiente por cada dos cursos: de infantil (1.º y 2.º de primaria) a elegante (3.º y 4.º de la ESO). Lo usan escuela.js, objetos.js y carteles.js.
-export const nivelDe=k=>({p1:0,p2:0,p3:1,p4:1,p5:2,p6:2,s1:3,s2:3,s3:4,s4:4})[k]??2;
+export const nivelDe=k=>({p1:0,p2:0,p3:1,p4:1,p5:2,p6:2,s1:3,s2:3,s3:4,s4:4,b1:4,b2:4})[k]??2;
 const CORCHO=['#d9a566','#b97f42','#edc28a','#9c6632','#e3b071'],HAYA=['#ecc992','#d9ac6c2e','#fff0cf2e','#c993522a','#b67f4030'],RED='"Fredoka","Trebuchet MS",sans-serif';
 // madera: fondo, tres vetas y motas · fondos: el segundo es el de las recomendaciones · rotulo: fondo, letra y filete
 export const AMBIENTES=[

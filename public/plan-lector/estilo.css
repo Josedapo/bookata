@@ -80,3 +80,13 @@ body[data-nivel] .btn:not(.sol,.si):hover{background:var(--azul);filter:brightne
 .salas{border:0;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.salas label{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:10px 14px;border-radius:16px;border:3px solid transparent;border-left:14px solid var(--c);background:#fff;cursor:pointer}.salas input{position:absolute;opacity:0}.salas b{font:600 18px/1.15 var(--tit)}.salas small{font-size:15px;line-height:1.2;color:var(--gris)}.salas label:has(:checked){border-color:var(--ink);border-left-color:var(--c);background:#fff7dc}.salas label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
 @media(max-width:900px){.salas{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.titular{gap:14px}.titular h1 i{display:none}}
+/* Personajes que firman */
+.cara{width:56px;height:56px;object-fit:contain;flex:none;display:block}.voz li{grid-template-columns:56px minmax(0,1fr) auto}
+.caras{border:0;margin:0 0 18px;padding:0}.caras legend{font:600 23px/1.2 var(--tit);padding:0}.caras>p{margin:4px 0 14px}.caras>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.caras label{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;border:3px solid transparent;border-radius:16px;cursor:pointer;text-align:center;font-weight:700;font-size:15px;line-height:1.15}.caras label:hover{background:var(--claro)}.caras input{position:absolute;opacity:0}.caras .cara{width:80px;height:80px}.caras label:has(:checked){border-color:var(--azul);background:var(--claro)}.caras label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+.firma{display:flex;align-items:center;gap:12px;margin-bottom:16px}.firma p{margin:0}#nube.si,#nube{display:flex;align-items:center;gap:12px;text-align:left}#nube .cara{width:60px;height:60px}
+.fichita{display:flex;gap:14px;margin:14px 0 22px}.fichita>div{flex:1}.fichita .acts{margin-left:-8px}
+@media(max-width:640px){.voz li{grid-template-columns:48px minmax(0,1fr)}.voz .cara{width:48px;height:48px}.voz .quiet,.voz li>small{grid-column:2;justify-self:start;padding-left:0}.caras>div{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}.caras .cara{width:68px;height:68px}}
+#fper .acts{position:sticky;bottom:-28px;margin:0 -28px -28px;padding:12px 28px 16px;background:var(--papel);border-top:2px solid var(--linea)}#fper .err:not(:empty){margin-top:6px}
+@media(max-width:1000px){.filas li{flex-wrap:wrap}.filas .t{flex:1 1 60%}}
+@media(max-width:640px){#fper .acts{bottom:-20px;margin:0 -20px -20px;padding-inline:20px}}
