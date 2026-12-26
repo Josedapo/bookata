@@ -109,14 +109,29 @@ export const CATALOGO=[
  ["El resplandor", "Stephen King", 18, 15241116, "/works/OL81633W"],
  ["Juego de tronos", "George R. R. Martin", 16, 15161210, "/works/OL257943W"],
  ["El código Da Vinci", "Dan Brown", 16, 15171890, "/works/OL76837W"],
- ["El perfume", "Patrick Süskind", 16, 11383123, "/works/OL10834W"]
+ ["El perfume", "Patrick Süskind", 16, 11383123, "/works/OL10834W"],
+ ["Policán 1", "Dav Pilkey", 7, 10320326, "/works/OL17610986W"],
+ ["Policán 2: Situación desesperada", "Dav Pilkey", 7, 10518511, "/works/OL17623412W"],
+ ["Policán 3: Historia de dos mininos", "Dav Pilkey", 7, 10320330, "/works/OL17798838W"],
+ ["Policán 4: Policán y Chikigato", "Dav Pilkey", 7, null, "/works/OL17844203W"],
+ ["Policán 5: El señor de las pulgas", "Dav Pilkey", 7, 10875181, "/works/OL17922359W"],
+ ["Policán 6: La camada de los salvajes", "Dav Pilkey", 7, null, "/works/OL18147862W"],
+ ["Policán 7: Por quién ruedan las pelotas", "Dav Pilkey", 7, 12198601, "/works/OL20085413W"],
+ ["Policán 8: Atrapa 22", "Dav Pilkey", 7, 12824710, "/works/OL20573281W"],
+ ["Policán 9: Crimen y gatito", "Dav Pilkey", 7, 15201670, "/works/OL20788144W"],
+ ["Policán 10: Madres borrascosas", "Dav Pilkey", 7, 13996798, "/works/OL22017172W"],
+ ["Policán 11: Veinte mil pulgas de viaje submarino", "Dav Pilkey", 7, 14570277, "/works/OL28801103W"],
+ ["Policán 12: El pestazo escarlata", "Dav Pilkey", 7, null, null],
+ ["Policán 13: Érase una vez Joselito", "Dav Pilkey", 7, null, null]
 ].map(([title,author,edad,cover,ol],i)=>({id:'c'+i,title,author,edad,cover,ol}));
-// Desde «Crepúsculo», títulos que están solo para reconocer su edad: no se proponen
+// Desde «Crepúsculo», títulos que están solo para reconocer su edad o para que el buscador los encuentre: no se proponen
 const HASTA=CATALOGO.findIndex(c=>c.title==='Crepúsculo');
 
 const apellido=a=>plano(a).split(' ').pop();
 // Busca un libro en el catálogo por su ficha o por título y autoría; sin autoría, basta con el título
-export const enCatalogo=b=>CATALOGO.find(c=>b.id===c.id||c.ol&&(b.id===c.ol||b.ol===c.ol))||CATALOGO.find(c=>{const t=plano(b.title),k=plano(c.title);return(t===k||k.length>6&&t.startsWith(k+' '))&&(!b.author||plano(b.author).includes(apellido(c.author)))});
+export const enCatalogo=b=>CATALOGO.find(c=>b.id===c.id||c.ol&&(b.id===c.ol||b.ol===c.ol))||CATALOGO.find(c=>{const t=plano(b.title),k=plano(c.title);return(t===k||k.length>6&&t.startsWith(k+' ')&&!/^\d/.test(t.slice(k.length+1)))&&(!b.author||plano(b.author).includes(apellido(c.author)))});
+// Otro número de una serie del catálogo («Diario de Greg 2») es un libro distinto, pero comparte la edad
+export const edadSerie=b=>CATALOGO.find(c=>{const t=plano(b.title),k=plano(c.title);return k.length>6&&t.startsWith(k+' ')&&/^\d/.test(t.slice(k.length+1))&&!!b.author&&plano(b.author).includes(apellido(c.author))})?.edad;
 // Hasta 20 propuestas para una clase: ninguna supera la edad de los más pequeños, y primero las más cercanas a ella
 export const propuestas=edad=>CATALOGO.slice(0,HASTA).filter(c=>c.edad<=edad&&c.edad>=Math.min(edad-3,12)).sort((a,b)=>b.edad-a.edad).slice(0,20).map(c=>c.id);
 

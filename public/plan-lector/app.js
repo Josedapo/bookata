@@ -1,11 +1,11 @@
 // Plan Lector - Bookatas. Prototipo: todo se guarda en este navegador y no se envía nada de lo que escriben los niños.
-import {CATALOGO,PREGUNTAS,plano,enCatalogo,propuestas} from './libros.js?v=1';
+import {CATALOGO,PREGUNTAS,plano,enCatalogo,edadSerie,propuestas} from './libros.js?v=2';
 import {cargar,faltas,malsonante,datoPersonal,palabras,pule,deVerdad} from './texto.js?v=1';
 import {ejemplo} from './ejemplo.js?v=4';
 import {personajesDe,nombrePj,caraPj} from './personajes.js?v=1';
 import {nivelDe} from './ambientes.js?v=2';
 import {crearEscena} from './escena.js?v=6';
-import {escuela} from './escuela.js?v=7';
+import {escuela} from './escuela.js?v=10';
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(n).replace('.',','),MIN=15,MAX=100,OPINION=20,CABE=15;
@@ -34,7 +34,7 @@ const creaClase=d=>{
   propuestas(c.min).forEach((id,i)=>{const b=CATALOGO.find(x=>x.id===id);ficha(c,b);c.reco[(i%2)*CABE+HUECOS[i>>1]]=id});return c};
 const ficha=(c,b)=>c.fichas[b.id]??={id:b.id,title:b.title,author:b.author||'',cover:b.cover||null,edad:b.edad??null};
 // Un mismo libro llega con distintas ediciones: se reconoce por el catálogo o por título y autoría
-const canon=b=>{const k=enCatalogo(b);if(k)return k;const f=Object.values(C().fichas).find(f=>f.id===b.id||plano(f.title)===plano(b.title)&&(!b.author||!f.author||plano(f.author)===plano(b.author)));return f||b};
+const canon=b=>{const k=enCatalogo(b);if(k)return k;const f=Object.values(C().fichas).find(f=>f.id===b.id||plano(f.title)===plano(b.title)&&(!b.author||!f.author||plano(f.author)===plano(b.author)));if(f)return f;const e=b.edad?null:edadSerie(b);return e?{...b,edad:e}:b};
 
 const enReco=id=>C().reco.includes(id),libro=id=>C().libros.find(l=>l.id===id);
 const publico=id=>enReco(id)||libro(id)?.estado==='ok';
@@ -121,13 +121,15 @@ const salir=()=>{ses=null;borradores={};avisadas.clear();delete document.body.da
 let ctl=null,espera,found=[];
 const fuera=async(q,signal)=>{
   const r=await fetch('https://openlibrary.org/search.json?'+new URLSearchParams({q,lang:'es',limit:15,fields:'key,title,author_name,cover_i,edition_count,editions,editions.title,editions.cover_i,editions.language'}),{signal});if(!r.ok)throw 0;
-  const d=await r.json();return d.docs.map(x=>{const e=x.editions?.docs?.[0]||{},s=e.language?.includes('spa');return{id:x.key,title:(s&&e.title)||x.title,author:x.author_name?.[0]||'',cover:(s&&e.cover_i>0&&e.cover_i)||(x.cover_i>0&&x.cover_i)||null,n:x.edition_count||0}})
-    .filter(b=>{const w=plano(q).split(' ').filter(x=>x.length>2);return w.filter(x=>plano(b.title+' '+b.author).includes(x)).length>=w.length*.6}).sort((a,b)=>{const k=plano(q),v=x=>(plano(x.title)===k?4e4:plano(x.title).startsWith(k)?2e4:0)+(x.cover?1e4:0)+Math.min(x.n,9999);return v(b)-v(a)})};
+  const w=plano(q).split(' ').filter(x=>x.length>2),pega=(t,a)=>w.filter(x=>plano(t+' '+a).includes(x)).length>=w.length*.6;
+  // Muchas ediciones en español no indican el idioma: vale su título si es el que se busca
+  const d=await r.json();return d.docs.map(x=>{const e=x.editions?.docs?.[0]||{},s=e.language?.includes('spa')||!e.language&&e.title&&pega(e.title,'');return{id:x.key,title:(s&&e.title)||x.title,author:x.author_name?.[0]||'',cover:(s&&e.cover_i>0&&e.cover_i)||(x.cover_i>0&&x.cover_i)||null,n:x.edition_count||0}})
+    .filter(b=>pega(b.title,b.author)).sort((a,b)=>{const k=plano(q),v=x=>(plano(x.title)===k?4e4:plano(x.title).startsWith(k)?2e4:0)+(x.cover?1e4:0)+Math.min(x.n,9999);return v(b)-v(a)})};
 const estadoDe=b=>{const k=canon(b).id;return es('profe')?enReco(k)?'Ya recomendado':'Recomendar':publico(k)?'Puntuar':'Añadir'};
-const pinta=(l,pie)=>{const v=new Set();found=l.map(b=>canon(b)).filter(b=>{const k=plano(b.title+b.author);return!v.has(k)&&v.add(k)}).slice(0,8);$('res').hidden=false;
+const pinta=(l,pie)=>{const v=new Set();found=l.map(b=>canon(b)).filter(b=>{const k=plano(b.title+b.author);return!v.has(k)&&v.add(k)}).slice(0,15);$('res').hidden=false;
   $('res').innerHTML=found.map((b,i)=>`<button type="button" data-a="elige" data-i="${i}">${cover(b)}<span><b>${esc(b.title)}</b><small>${esc(b.author||'Autoría sin indicar')}</small></span><i>${estadoDe(b)}</i></button>`).join('')+(pie==='busca'?'<p>Buscando más…</p>':`${found.length?'':`<p>${pie||'No lo encontramos.'}</p>`}<button type="button" data-a="mano" style="display:block"><b>¿No lo encuentras?</b><small>Escribe tú el título y el autor</small></button>`)};
 const search=async q=>{ctl?.abort();const c=ctl=new AbortController(),k=plano(q),t=setTimeout(()=>c.abort('tarde'),12000);
-  const l=[...CATALOGO,...Object.values(C().fichas).filter(f=>publico(f.id))].filter(b=>plano(b.title).includes(k)||plano(b.author).includes(k)).sort((a,b)=>plano(b.title).startsWith(k)-plano(a.title).startsWith(k)).slice(0,5);
+  const l=[...CATALOGO,...Object.values(C().fichas).filter(f=>publico(f.id))].filter(b=>plano(b.title).includes(k)||plano(b.author).includes(k)).sort((a,b)=>plano(b.title).startsWith(k)-plano(a.title).startsWith(k)).slice(0,13);
   pinta(l,'busca');try{const o=await fuera(q,c.signal);if(c===ctl)pinta([...l,...o])}catch{if(c===ctl&&(!c.signal.aborted||c.signal.reason==='tarde'))pinta(l,'El buscador no responde ahora mismo.')}finally{clearTimeout(t)}};
 $('q').oninput=()=>{clearTimeout(espera);const q=$('q').value.trim();if(q.length<3){ctl?.abort();ctl=null;$('res').hidden=true;return}espera=setTimeout(()=>search(q),350)};
 const cierraRes=()=>{clearTimeout(espera);ctl?.abort();ctl=null;$('q').value='';$('res').hidden=true};

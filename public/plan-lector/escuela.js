@@ -1,5 +1,5 @@
 // Decorado de biblioteca escolar para escena.js. Los colores y las piezas de cada curso están en ambientes.js.
-import {objetosCole} from './objetos.js?v=4';
+import {objetosCole} from './objetos.js?v=7';
 import {carteles} from './carteles.js?v=1';
 import {AMBIENTES} from './ambientes.js?v=2';
 
