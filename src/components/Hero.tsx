@@ -36,7 +36,7 @@ export default function Hero() {
       <div className="shell relative z-10 w-full pb-12 pt-28 sm:pb-16 lg:pb-20">
         <div className="max-w-2xl">
           {/*
-            Age is the first question a parent answers, so the six ranges are
+            Age is the first question a parent answers, so the age ranges are
             the primary action. The orange eyebrow that sat above the H1 was
             removed: over the cover wall it read badly on mobile (audit B20).
           */}

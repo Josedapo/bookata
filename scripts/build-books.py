@@ -186,6 +186,7 @@ SHEET_AGE = {
     "10 a 12": "10-12",
     "12 a 14": "12-14",
     "14 a 16": "14-16",
+    "16 a 18": "16-18",
 }
 
 
@@ -311,7 +312,7 @@ def print_report(books: list[dict], sections: list[dict], warnings: list[str]) -
         for a in b["ageRange"]:
             ac[a] += 1
     print("Por franja (un libro puede contar en varias):")
-    for a in ["3-5", "6-8", "8-10", "10-12", "12-14", "14-16"]:
+    for a in ["3-5", "6-8", "8-10", "10-12", "12-14", "14-16", "16-18"]:
         print(f"  {a}: {ac[a]}")
     print(f"Secciones totales: {len(sections)}")
     no_cover = [b['title'] for b in books if not b['coverUrl']]

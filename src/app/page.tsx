@@ -30,6 +30,7 @@ const AGE_RAIL_TITLES: Record<string, string> = {
   "10-12": "Para lectores de 10-12 años",
   "12-14": "Para lectores de 12-14 años",
   "14-16": "Para adolescentes de 14-16 años",
+  "16-18": "Para adolescentes de 16-18 años",
 };
 
 export default function HomePage() {
@@ -54,7 +55,7 @@ export default function HomePage() {
       <Hero />
 
       {/*
-        Age first, then taste: the six age rails come straight after the hero,
+        Age first, then taste: the age rails come straight after the hero,
         genres follow. Rails show 12 books each (the "Ver todos" link carries
         the rest), which also keeps the home page HTML in check (audit B7).
       */}

@@ -64,7 +64,7 @@ export function getBooksByGenre(genre: Genre): Book[] {
 
 export function getAdolescentBooks(): Book[] {
   return getAllBooks().filter((b) =>
-    b.ageRange.some((a) => a === "12-14" || a === "14-16")
+    b.ageRange.some((a) => a === "12-14" || a === "14-16" || a === "16-18")
   );
 }
 

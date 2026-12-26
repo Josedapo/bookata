@@ -5,6 +5,13 @@ export const BASE_URL = "https://bookata.es";
 export const SITE_NAME = "Bookata";
 
 /**
+ * Header tab to the reading-plan site for schools, a separate project of the owner. While the
+ * URL is empty the tab is not shown: set it once that site is published.
+ */
+export const SCHOOL_PLAN_LABEL = "Plan lector para centros educativos";
+export const SCHOOL_PLAN_URL: string = "";
+
+/**
  * Site owner for the legal pages (LSSI art. 10, RGPD art. 13). Confirmed by
  * Joseda on 2026-09-24. The NIF is deliberately not published for now: do not
  * add it, or a placeholder for it, without his say.
@@ -99,6 +106,19 @@ export const AGE_GROUPS: AgeGroup[] = [
       "Novelas juveniles sin edulcorar: amor, identidad, injusticia, humor negro. A esta edad rechazan lo que suene a lectura obligatoria del colegio, así que pesa más el tema que el nivel de lectura.",
     description:
       "Libros para adolescentes de 14 a 16 años: literatura juvenil con profundidad. Romance, ciencia ficción, thrillers y novelas que desafían y emocionan a partes iguales.",
+  },
+  {
+    range: "16-18",
+    display: "16 — 18",
+    tagline: "A un paso de la lectura adulta",
+    label: "16 a 18 años",
+    slug: "libros-adolescentes-16-18",
+    lead:
+      "A los 16-18 años ya leen casi como adultos y eligen ellos.",
+    guidance:
+      "Novelas largas y tramas más maduras: fantasía épica, romance intenso, thriller psicológico. A esta edad eligen ellos, así que conviene mirar antes el tema que la dificultad: algunos títulos tratan la violencia o las relaciones de forma más explícita que los de franjas anteriores.",
+    description:
+      "Libros para adolescentes de 16 a 18 años: novelas con tramas más maduras. Fantasía épica, romance intenso y suspense para lectores a un paso de la literatura adulta.",
   },
 ];
 

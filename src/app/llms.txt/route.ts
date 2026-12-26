@@ -21,7 +21,7 @@ export function GET() {
 
 > Recomendaciones de libros infantiles y juveniles en español, seleccionadas una a una y organizadas por edad y por tipo de lector. Dirigido a padres y madres que buscan el libro adecuado para un niño concreto.
 
-Catálogo: ${books.length} libros, de 3 a 16 años, repartidos en ${AGE_GROUPS.length} franjas de edad y ${GENRES.length} géneros.
+Catálogo: ${books.length} libros, de 3 a 18 años, repartidos en ${AGE_GROUPS.length} franjas de edad y ${GENRES.length} géneros.
 Cada ficha indica la edad recomendada, de qué va el libro y por qué engancha.
 Las selecciones son editoriales: ningún libro entra para rellenar un hueco.
 

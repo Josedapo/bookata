@@ -14,6 +14,7 @@ import {
 import { buildPageMetadata } from "@/lib/metadata";
 import { buildBookJsonLd, buildBreadcrumbJsonLd } from "@/lib/jsonld";
 import { AGE_GROUPS, GENRES, BASE_URL, GENRE_GLOW } from "@/lib/config";
+import { ADVISORIES } from "@/data/advisories";
 import AmazonButton from "@/components/AmazonButton";
 import BookView from "@/components/BookView";
 import StickyBuyBar from "@/components/StickyBuyBar";
@@ -73,6 +74,7 @@ export default async function BookPage({
   const ageGroup = AGE_GROUPS.find((ag) => ag.range === ages[0]);
   const ageSpan = ageSpanLabel(book.ageRange);
   const sectionLabels = getSectionLabelsForBook(book);
+  const advisory = ADVISORIES[book.slug];
 
   return (
     <>
@@ -221,7 +223,22 @@ export default async function BookPage({
 
       <article className="shell py-12 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl space-y-10">
+            {advisory && (
+              <section className="rounded-2xl border border-gold bg-gold/10 p-5 sm:p-6">
+                <h2 className="font-display text-xl font-bold text-text sm:text-2xl">
+                  Antes de comprarlo
+                </h2>
+                {advisory.paragraphs.map((p) => (
+                  <p key={p} className="mt-3 leading-relaxed text-text-secondary">
+                    {p}
+                  </p>
+                ))}
+                <p className="mt-4 leading-relaxed text-text">
+                  <strong>Nuestra recomendación:</strong> {advisory.recommendation}
+                </p>
+              </section>
+            )}
             {book.synopsis && (
               <section>
                 <h2 className="font-display text-xl font-bold text-text sm:text-2xl">

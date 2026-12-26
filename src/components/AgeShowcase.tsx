@@ -4,7 +4,7 @@ import { getBooksByAge, getCoversForAge } from "@/lib/data";
 import CoverMosaic from "./CoverMosaic";
 
 /**
- * The six age ranges as large visual blocks. The ranges themselves are
+ * The age ranges as large visual blocks. The ranges themselves are
  * unchanged; only their presentation is.
  */
 export default function AgeShowcase({

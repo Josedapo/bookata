@@ -10,7 +10,7 @@ import PageHeader from "@/components/PageHeader";
 export const metadata: Metadata = buildPageMetadata({
   title: "Cómo elegir libros según la edad",
   description:
-    "La edad orienta, no decide. Qué mirar en cada etapa, de 3 a 16 años, y qué hacer cuando lee por encima o por debajo de lo que le tocaría.",
+    "La edad orienta, no decide. Qué mirar en cada etapa, de 3 a 18 años, y qué hacer cuando lee por encima o por debajo de lo que le tocaría.",
   path: "/por-edades",
 });
 

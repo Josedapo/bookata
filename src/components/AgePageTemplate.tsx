@@ -79,7 +79,7 @@ export default function AgePageTemplate({ ageGroup }: { ageGroup: AgeGroup }) {
         }
       >
         <p className="mt-5 text-sm text-on-ink-soft/70">
-          {sectionRows.length} selecciones para esta edad
+          {sectionRows.length} {sectionRows.length === 1 ? "selección" : "selecciones"} para esta edad
         </p>
       </PageHeader>
 

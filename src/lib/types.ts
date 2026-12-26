@@ -1,4 +1,4 @@
-export type AgeRange = "3-5" | "6-8" | "8-10" | "10-12" | "12-14" | "14-16";
+export type AgeRange = "3-5" | "6-8" | "8-10" | "10-12" | "12-14" | "14-16" | "16-18";
 
 export type Genre =
   | "aventuras"

@@ -13,7 +13,7 @@ Visual catalog of children's and young adult books browsable by age range and li
 - Keywords: libros infantiles (2,200), libros para ninos (1,600), libros juveniles (2,900)
 - Purpose: Visual hub with navigation by age and genre
 
-**Age pages (6 pages)**
+**Age pages (7 pages)**
 
 | URL | Keyword target | Vol |
 |-----|---------------|-----|
@@ -23,6 +23,7 @@ Visual catalog of children's and young adult books browsable by age range and li
 | `/libros-ninos-10-12-anos` | libros para ninos de 10 a 12 anos | 1,800 |
 | `/libros-adolescentes-12-14` | libros para adolescentes de 12/13 anos | 1,100 |
 | `/libros-adolescentes-14-16` | libros para adolescentes de 14/15 anos | 1,050 |
+| `/libros-adolescentes-16-18` | libros para adolescentes de 16/17 anos | TBD |
 
 **Hub page (1 page)**
 
@@ -54,7 +55,7 @@ Visual catalog of children's and young adult books browsable by age range and li
 
 ## Sections — curated collections (per age range)
 
-Books are grouped into editorial sections displayed as carousels on age pages. Sections are **curated per age range** (65 total across the 6 ranges, e.g. "Mucho más que fútbol" in 8-10, "Si les gustan los videojuegos" in 8-10/10-12, "Las novelas gráficas de las que todo el mundo habla" in 14-16). Each section id is `{age}--{slug}` and carries an `order` that preserves the curation order from the Excel.
+Books are grouped into editorial sections displayed as carousels on age pages. Sections are **curated per age range** (66 total across the 7 ranges, e.g. "Mucho más que fútbol" in 8-10, "Si les gustan los videojuegos" in 8-10/10-12, "Las novelas gráficas de las que todo el mundo habla" in 14-16). Each section id is `{age}--{slug}` and carries an `order` that preserves the curation order from the Excel.
 
 Source of truth: `SECTIONS` in `bookata-app/src/lib/config.ts` (regenerate from `scripts/out/sections.json` after re-running `build-books.py`). Age pages render only the sections for their age, in `order`, that have at least one book.
 

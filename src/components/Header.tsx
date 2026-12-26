@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AGE_GROUPS, GENRES } from "@/lib/config";
+import { AGE_GROUPS, GENRES, SCHOOL_PLAN_LABEL, SCHOOL_PLAN_URL } from "@/lib/config";
 import SearchOverlay from "./SearchOverlay";
 
 export default function Header() {
@@ -78,7 +78,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navegación principal">
             <Link href="/" className={navLink}>
               Inicio
             </Link>
@@ -131,6 +131,11 @@ export default function Header() {
             <Link href="/colecciones" className={navLink}>
               Colecciones
             </Link>
+            {SCHOOL_PLAN_URL && (
+              <a href={SCHOOL_PLAN_URL} className={navLink}>
+                {SCHOOL_PLAN_LABEL}
+              </a>
+            )}
           </nav>
 
           <div className="flex flex-none items-center gap-1.5">
@@ -157,7 +162,7 @@ export default function Header() {
 
             <button
               onClick={() => setMobileOpen((v) => !v)}
-              className="p-2 text-on-ink md:hidden"
+              className="p-2 text-on-ink lg:hidden"
               aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
               aria-expanded={mobileOpen}
             >
@@ -183,7 +188,7 @@ export default function Header() {
         to the header's own 64px box.
       */}
       {mobileOpen && (
-        <div className="animate-fade fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-ink md:hidden">
+        <div className="animate-fade fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-ink lg:hidden">
           <nav className="shell py-6" aria-label="Navegación móvil">
             <Link
               href="/"
@@ -234,6 +239,14 @@ export default function Header() {
             >
               Colecciones
             </Link>
+            {SCHOOL_PLAN_URL && (
+              <a
+                href={SCHOOL_PLAN_URL}
+                className="block border-t border-ink-line/50 py-3.5 font-display text-xl font-semibold text-on-ink"
+              >
+                {SCHOOL_PLAN_LABEL}
+              </a>
+            )}
 
             <div className="mt-6 flex gap-5 border-t border-ink-line/50 pt-5 text-sm text-on-ink-soft">
               <Link href="/sobre-bookata">Sobre Bookata</Link>

@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function LibrosParaAdolescentesPage() {
   const books = getAdolescentBooks();
   const teenAges = AGE_GROUPS.filter(
-    (ag) => ag.range === "12-14" || ag.range === "14-16"
+    (ag) => ag.range === "12-14" || ag.range === "14-16" || ag.range === "16-18"
   );
 
   return (
@@ -44,9 +44,9 @@ export default function LibrosParaAdolescentesPage() {
       />
 
       <PageHeader
-        eyebrow="De 12 a 16 años"
+        eyebrow="De 12 a 18 años"
         title="Libros para adolescentes"
-        description="Los mejores libros recomendados para adolescentes de 12 a 16 años. Romance, fantasía, misterio, ciencia ficción y novelas que emocionan y desafían. Cada recomendación incluye nuestra opinión editorial para que sepas por qué merece la pena."
+        description="Los mejores libros recomendados para adolescentes de 12 a 18 años. Romance, fantasía, misterio, ciencia ficción y novelas que emocionan y desafían. Cada recomendación incluye nuestra opinión editorial para que sepas por qué merece la pena."
         breadcrumbs={
           <Breadcrumbs variant="light" items={[{ label: "Libros para adolescentes" }]} />
         }
