@@ -1,9 +1,10 @@
 // Plan Lector - Bookatas. Prototipo: todo se guarda en este navegador y no se envía nada de lo que escriben los niños.
 import {CATALOGO,PREGUNTAS,plano,enCatalogo,propuestas} from './libros.js?v=1';
 import {cargar,faltas,malsonante,datoPersonal,palabras,pule,deVerdad} from './texto.js?v=1';
-import {ejemplo} from './ejemplo.js?v=2';
-import {crearEscena} from './escena.js?v=3';
-import {escuela} from './escuela.js?v=1';
+import {ejemplo} from './ejemplo.js?v=3';
+import {nivelDe} from './ambientes.js?v=1';
+import {crearEscena} from './escena.js?v=6';
+import {escuela} from './escuela.js?v=6';
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(n).replace('.',','),MIN=15,MAX=100,OPINION=20,CABE=15;
@@ -54,14 +55,15 @@ let tt;const toast=s=>{clearTimeout(tt);$('toast').textContent=s;if(dlg.open)dlg
 const cab=(b,extra='')=>`<div class="cab">${cover(b)}<div><h2>${esc(b.title)}</h2><p>${esc(b.author||'Autoría sin indicar')}</p>${extra}</div></div>`;
 
 // Entrada
+let ejCurso='p5';const SALAS=[['p1','1.º y 2.º','Pastel y juguetes','#ff8fa3'],['p3','3.º y 4.º','Aventura','#1f9aa8'],['p5','5.º y 6.º','Colores del cole','#ffc527'],['s1','1.º y 2.º ESO','Juvenil','#3d7286'],['s3','3.º y 4.º ESO','Clásica y elegante','#6e3b22']];
 const entrada=(v='inicio')=>{
   $('panel').hidden=true;const e=$('entrada');e.hidden=false;e.scrollTop=0;
   const volver='<button class="quiet" type="button" data-a="inicio">Volver al principio</button>';
   e.innerHTML=`<div class="centro">${v==='inicio'?`
-    <div class="titular"><img src="logo.svg" alt=""><div><h1>Plan Lector<br>Bookatas</h1><p>Para colegios e institutos</p></div></div>
+    <div class="titular"><img class="libro" src="bookata-libro.png" alt=""><div><h1><img src="bookata-letras.png" alt="Bookata"><span><i>-</i> Plan Lector</span></h1><p>Para colegios e institutos</p></div></div>
     <div class="puertas"><div class="puerta p"><i class="pronto">Próximamente</i><b>¿Eres profesor?</b><span>Crea la biblioteca de tu clase</span></div>
     <div class="puerta a"><i class="pronto">Próximamente</i><b>¿Eres alumno o alumna?</b><span>Entra con tu código</span></div></div>
-    <div class="ej"><p>Es una demostración. Recorre una clase inventada:</p><button class="sec" type="button" data-a="ej" data-r="profe">Como profe</button><button class="sec" type="button" data-a="ej" data-r="alumno">Como alumno</button><button class="sec" type="button" data-a="ej" data-r="mirar">Solo mirar</button></div><p class="abookata">Lo que pruebes se queda en tu navegador. No escribas datos reales de alumnos.</p><p class="abookata"><a href="/">Volver a Bookata</a></p>`
+    <div class="ej"><p>Es una demostración. Elige un ambiente y entra en una clase inventada:</p><fieldset class="salas" aria-label="Ambiente">${SALAS.map(([k,t,n,c])=>`<label style="--c:${c}"><input type="radio" name="sala" value="${k}"${k===ejCurso?' checked':''}><b>${t}</b><small>${n}</small></label>`).join('')}</fieldset><button class="sec" type="button" data-a="ej" data-r="profe">Como profe</button><button class="sec" type="button" data-a="ej" data-r="alumno">Como alumno</button><button class="sec" type="button" data-a="ej" data-r="mirar">Solo mirar</button></div><p class="abookata">Lo que pruebes se queda en tu navegador. No escribas datos reales de alumnos.</p><p class="abookata"><a href="/">Volver a Bookata</a></p>`
   :v==='alumno'?`<form class="hoja" id="fcod"><h2>Escribe tu código</h2><p>Te lo da tu profe. También sirve el código de la clase, para mirar la biblioteca.</p><label class="lab" for="cod">Código</label><input class="field codigo" id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONTALBAN-5A-123456"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar en la biblioteca</button>${volver}</div></form>`
   :v==='profe'?`<div class="hoja"><h2>Tu clase</h2><p>Crea una biblioteca nueva o vuelve a la que ya tienes.</p><button class="btn" type="button" data-a="crear">Crear la biblioteca de mi clase</button><hr><form id="fcod"><label class="lab" for="cod">Ya la tengo: mi código de profe</label><input class="field codigo" id="cod" autocomplete="off" spellcheck="false" placeholder="MONTALBAN-5A-PROFE-…"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar</button>${volver}</div></form></div>`
   :`<form class="hoja" id="fclase"><h2>Crea la biblioteca de tu clase</h2><p>Con estos datos preparamos las recomendaciones y los códigos.</p>
@@ -90,7 +92,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='ncurso'){const c=CURSOS.find(x=>x.k===e.target.value);$('nmin').value=c.e;$('nmax').value=c.e+1}});
 
 // Biblioteca
-let sala=null,tarda;
+let sala=null,ambiente=null,tarda;
 const estantes=()=>{
   const c=C(),b=id=>{const f=c.fichas[id],m=media(id),o=opina(id).filter(r=>r.opE==='ok').at(-1);return{...f,rating:m,nube:o?es('mirar')?o.op:`${firma(o.al)}: ${o.op}`:'',pend:!publico(id)}};
   const suyos=c.libros.filter(l=>!enReco(l.id)&&(l.estado==='ok'||mia(l.id))).map(l=>b(l.id)),n=Math.max(3,Math.floor(suyos.length/CABE)+1);
@@ -105,17 +107,19 @@ const cabecera=()=>{const c=C(),n=es('profe')?nAvisos():0;$('tclase').textConten
 const entra=async(s,p)=>{
   ses=s;sessionStorage.bookatas=JSON.stringify(s);$('entrada').hidden=true;$('entrada').innerHTML='';$('q').value='';$('res').hidden=true;cabecera();if(p)panel(p);else $('panel').hidden=true;
   if(es('alumno'))cargar().catch(()=>{});
+  const nv=nivelDe(C().curso);document.body.dataset.nivel=nv;
+  if(sala&&ambiente!==nv){sala.cierra();const n=$('sala').cloneNode(false);$('sala').replaceWith(n);sala=window.sala=null}
   if(!sala){
-    $('espera').classList.remove('fin');await Promise.race([Promise.all(['600 40px Fredoka','700 40px Fredoka','500 40px Fredoka'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
-    if(!C())return;
-    try{sala??=window.sala=crearEscena($('sala'),{onLibro:b=>ver(b.id),onVista:l=>{$('todo').hidden=l},onLista:()=>$('espera').classList.add('fin'),onNota:nube},escuela);clearTimeout(tarda);tarda=setTimeout(()=>$('espera').classList.add('fin'),2500)}
+    $('espera').classList.remove('fin');await Promise.race([Promise.all(['600 40px Fredoka','700 40px Fredoka','500 40px Fredoka','800 40px Nunito','600 40px Literata','700 40px Literata'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+    if(!C()||sala)return;ambiente=nivelDe(C().curso);
+    try{sala??=window.sala=crearEscena($('sala'),{onLibro:b=>ver(b.id),onVista:l=>{$('todo').hidden=l},onLista:()=>$('espera').classList.add('fin'),onNota:nube},escuela(ambiente));clearTimeout(tarda);tarda=setTimeout(()=>$('espera').classList.add('fin'),2500)}
     catch(e){console.error(e);$('espera').textContent='Este dispositivo no puede mostrar la biblioteca en 3D.';return}}
   sala.margen(techo());draw();sala.lejos()};
 const nube=(t,a,b)=>{const n=$('nube');n.classList.toggle('si',!!t);if(!t)return;if(n.textContent!==t)n.textContent=t;
   const w=n.offsetWidth,h=n.offsetHeight,sube=a[1]+18-h-24>techo(),x=Math.max(16,Math.min(innerWidth-w-16,a[0]-w/2)),y=sube?a[1]-h-6:Math.min(innerHeight-h-90,(a[1]+b[1])/2+24);
   n.classList.toggle('abajo',!sube);n.style.setProperty('--p',Math.max(30,Math.min(w-30,a[0]-x))+'px');n.style.transform=`translate(${x}px,${y}px)`};
 addEventListener('resize',()=>sala?.margen(techo()));
-const salir=()=>{ses=null;sessionStorage.removeItem('bookatas');nube(null);dlg.close();$('toast').textContent='';entrada()};
+const salir=()=>{ses=null;delete document.body.dataset.nivel;sessionStorage.removeItem('bookatas');nube(null);dlg.close();$('toast').textContent='';entrada()};
 
 // Buscador: primero el catálogo propio (títulos en español y con edad) y después Open Library
 let ctl=null,espera,found=[];
@@ -201,14 +205,14 @@ const panel=t=>{tab=t||tab;const c=C(),p=$('panel');p.hidden=false;nube(null);
    respuestas:()=>`<h2>Lecturas de la clase</h2><p>Aquí lees lo que ha respondido cada niño o niña. La clase no lo ve.</p>${c.alumnos.map(a=>{const l=c.resp.filter(r=>r.al===a.id);return`<details><summary>${esc(a.nombre)}: ${l.length===1?'1 libro':`${l.length} libros`}</summary>${l.map(r=>`<div style="margin:14px 0 22px"><h3>${esc(c.fichas[r.libro].title)}, ${num(r.nota)}</h3>${publico(r.libro)?'':`<p>La clase no ve este libro. <button class="quiet" type="button" data-a="valida" data-id="${esc(r.libro)}">Validar para la clase</button></p>`}${r.qs.map(([p,t])=>`<p><b>${esc(p)}</b><br>${esc(t)}</p>`).join('')}${r.op?`<p><b>Opinión</b><br>${esc(r.op)} <button class="quiet mal" type="button" data-a="borraop" data-id="${r.id}">Borrar opinión</button></p>`:''}</div>`).join('')||'<p>Todavía no ha añadido ninguno.</p>'}</details>`}).join('')}`,
    reco:()=>`<h2>Recomendaciones de los profes</h2><p>${c.reco.filter(Boolean).length} de 30 libros. Para añadir uno, búscalo desde la biblioteca.</p><button class="btn" type="button" data-a="busca">Buscar un libro</button><ul class="filas">${c.reco.filter(Boolean).map(id=>{const b=c.fichas[id];return`<li>${cover(b)}<div class="t"><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><p>${esc(motivo(b))}</p></div>${seg('quita',id,'Quitar')}</li>`}).join('')}</ul>`,
    datos:()=>`<h2>${esc(nomClase(c))}, ${esc(c.cole)}</h2><p>${esc(curso(c).t)}, de ${c.min} a ${c.max} años. Curso ${c.anio}. ${c.alumnos.length} alumnos y alumnas.</p><hr><h3>Eliminar la clase</h3><p>Se borran la biblioteca, los códigos y todo lo que ha escrito el alumnado. No se puede deshacer.</p>${seg('elimina',c.id,'Eliminar esta clase','Se borrará todo. Pulsa otra vez para confirmar')}`};
-  const n=nAvisos();p.innerHTML=`<div class="barra"><div><div class="logo"><img src="logo.svg" alt=""><span><b>Mi clase</b><small>${esc(nomClase(c))}, ${esc(c.cole)}</small></span></div><button class="btn" type="button" data-a="biblio">Ir a la biblioteca</button><div class="tabs" role="tablist">${Object.entries(T).map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${t}${k==='avisos'&&n?`<span class="globo">${n}</span>`:''}</button>`).join('')}</div></div></div><div class="centro">${H[tab]()}</div>`;p.querySelector('.tabs [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'})};
+  const n=nAvisos();p.innerHTML=`<div class="barra"><div><div class="logo"><img src="bookata-libro.png" alt=""><span><b>Mi clase</b><small>${esc(nomClase(c))}, ${esc(c.cole)}</small></span></div><button class="btn" type="button" data-a="biblio">Ir a la biblioteca</button><div class="tabs" role="tablist">${Object.entries(T).map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===tab}" data-a="tab" data-t="${k}">${t}${k==='avisos'&&n?`<span class="globo">${n}</span>`:''}</button>`).join('')}</div></div></div><div class="centro">${H[tab]()}</div>`;p.querySelector('.tabs [aria-selected=true]').scrollIntoView({block:'nearest',inline:'nearest'})};
 const refresca=()=>{keep();draw();if(!$('panel').hidden)panel()};
 const segura=(a,id)=>{if(duda===a+id){duda=null;return true}duda=a+id;const y=$('panel').scrollTop;panel();$('panel').scrollTop=y;return false};
 
 // Botones
 const A={
   inicio:()=>entrada(),soyprofe:()=>entrada('profe'),soyalumno:()=>entrada('alumno'),crear:()=>entrada('crear'),salir,
-  ej:d=>{let c=st.clases.find(c=>c.ejemplo);if(!c){c=creaClase({cole:'Colegio Montalbán',curso:'p5',grupo:'A',min:10,max:11,nombres:ejemplo.nombres});c.ejemplo=true;ejemplo.llena(c,{ficha,CATALOGO,PREGUNTAS});keep()}entra({clase:c.id,rol:d.r,al:d.r==='alumno'?c.alumnos.find(a=>a.nombre==='Miguel Ángel')?.id??c.alumnos[0]?.id:undefined})},
+  ej:d=>{const k=CURSOS.find(x=>x.k===(ejCurso=document.querySelector('[name=sala]:checked').value));let c=st.clases.find(c=>c.ejemplo&&c.curso===k.k);if(!c){c=creaClase({cole:(k.k[0]==='s'?'Instituto':'Colegio')+' Montalbán',curso:k.k,grupo:'A',min:k.e,max:k.e+1,nombres:ejemplo.nombres});c.ejemplo=true;ejemplo.llena(c,{ficha,CATALOGO,PREGUNTAS,nivel:nivelDe(k.k)});keep()}entra({clase:c.id,rol:d.r,al:d.r==='alumno'?c.alumnos.find(a=>a.nombre==='Miguel Ángel')?.id??c.alumnos[0]?.id:undefined})},
   izq:()=>sala?.mover(-1),der:()=>sala?.mover(1),mas:()=>sala?.acercar(.6),menos:()=>sala?.acercar(1.65),lejos:()=>sala?.lejos(),
   cerrar:()=>dlg.close(),ver:d=>ver(d.id),elige:d=>elige(found[d.i]),
   mano:()=>{const q=$('q').value.trim();cierraRes();abre(`<form id="fmano"><h2 style="margin:0 44px 16px 0">Escribe los datos del libro</h2><label class="lab" for="mt">Título</label><input class="field" id="mt" maxlength="90" value="${esc(q)}"><label class="lab" for="ma">Autor o autora</label><input class="field" id="ma" maxlength="60"><p class="err" role="alert"></p><button class="btn">Continuar</button></form>`)},

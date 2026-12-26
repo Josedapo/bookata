@@ -65,22 +65,27 @@ export function crearEscena(canvas,{onLibro,onVista,onLista,onNota},tema){
   const filasDe=(name,s,max)=>{med.font=FR(s);if(med.measureText(name).width<=max)return[name];
     const w=name.split(' ');let best=null;for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],m=Math.max(...l.map(t=>med.measureText(t).width));if(m<=max&&(!best||m<best.m))best={l,m}}return best?.l};
   let letra=100;
-  const ancho=()=>900;
+  const esMural=d=>d?.mural!==undefined,RM=150; // el tablón ocupa medio tramo; su rótulo mide RM y lleva su propia letra
+  const ancho=d=>esMural(d)?385:900;
+  const letraDe=d=>{let n=letra;if(esMural(d))while(n>40&&!filasDe(d.name,n,ancho(d)))n-=2;return n};
   const plaque=(d,w)=>{
-    const {name}=d,max=ancho(d),o=new THREE.Mesh(plane,T.rotulo()(cv(1024,Math.round(1024*RH/w),(g,a,h)=>T.pinta(g,a,h,d,letra,filasDe(name,letra,max)||[name]))));o.scale.set(w,RH,1);return o};
+    const {name}=d,max=ancho(d),n=letraDe(d),o=new THREE.Mesh(plane,T.rotulo()(cv(...(k=>[Math.round(w*k),Math.round(RH*k)])(1024/(322*W/ANCHO)),(g,a,h)=>T.pinta(g,a,h,d,n,filasDe(name,n,max)||[name]))));o.scale.set(w,RH,1);return o};
 
   // Un apartado = una estantería vertical
   let sunX=null,W=1.25,bays=[],data=[],view={w:1,h:1,top:84};
   const tmp=new THREE.Color();
+  // Los tramos se cuentan por su número (u, con el centro en el entero); X da su sitio en la pared y N hace la cuenta inversa
+  const parte=i=>esMural(data[i])?.5:1,borde=i=>{let x=-.5;for(let k=0;k<i;k++)x+=parte(k);return i<0?i-.5:x};
+  const X=u=>{const i=Math.floor(u+.5);return(borde(i)+(u+.5-i)*parte(i))*W},N=x=>{const p=x/W;if(p<-.5)return p;let i=0,b=-.5;while(p>=b+parte(i))b+=parte(i++);return i-.5+(p-b)/parte(i)};
   const T=tema({THREE:{...THREE,mergeGroups:l=>mergeGeometries(l,true)},scene,hemi,sun,prop:(o,f)=>prop(o,()=>f(W)),cv,box,mesh,une,wrap,tl,V,tubo,barra,talla,U,Y,ANCHO,HUECO,BALDA,plane,cube,paint,num,ancho,nitido}),tallar=T.tallar;
   const none=new THREE.MeshBasicMaterial({visible:false});
   const build=(d,i)=>{
     if(pieza?.W!==W){if(pieza){for(const q of ['b','k'])pieza[q].dispose();for(const [q] of pieza.x)q.dispose()}pieza=tallar(W)}
-    const ux=W/ANCHO,g=new THREE.Group(),books=[],cw=HUECO/3*ux;
+    const ux=W/ANCHO,w=W*parte(i),g=new THREE.Group(),books=[],cw=HUECO/3*ux;
     const fija=(q,m,x=0,cast=true)=>{const o=new THREE.Mesh(q,m);o.position.x=x;o.castShadow=cast;o.receiveShadow=true;o.userData.fijo=true;g.add(o)};
-    const poste=(x,n)=>{const f=T.poste(n);f.position.x=x;g.add(f)};poste(-W/2,i);if(i===data.length-1)poste(W/2,i+1);
-    const p=plaque(d,322*ux);p.position.set(0,Y(62),.366);g.add(p);T.cornisa(g,W,i);
-    if(d.mural!==undefined)T.mural(g,W,d.mural);
+    const poste=(x,n)=>{const f=T.poste(n);f.position.x=x;g.add(f)};poste(-w/2,i);if(i===data.length-1)poste(w/2,i+1);
+    const p=plaque(d,(esMural(d)?RM:322)*ux);p.position.set(0,Y(62),.366);g.add(p);T.cornisa(g,w,i,esMural(d)?4:7);
+    if(esMural(d))T.mural(g,W,d.mural);
     else{
       fija(pieza.k,T.fondo(d,i),0,false);fija(pieza.b,T.mueble);pieza.x.forEach(([q,m])=>fija(q,m));
       let y0=122;for(const [t] of BALDA){const a=new THREE.Mesh(plane,aoM);a.scale.set(HUECO*ux,(t-y0)*U,1);a.position.set(0,Y((t+y0)/2),.021);g.add(a);y0=t+13}
@@ -92,25 +97,25 @@ export function crearEscena(canvas,{onLibro,onVista,onLista,onNota},tema){
         if(b.pend){const s=new THREE.Mesh(plane,T.sello);s.scale.set(.235,.075,1);s.position.set(x,y+bh*.16,.268);s.rotation.set(-.09,-t*.12,.1,'YXZ');s.userData={...o.userData};g.add(s)}
         if(b.rating){const n=new THREE.Mesh(cube,placa(b.rating));n.scale.set(...T.nota,.006);n.position.set(x,Y(canto),.334);n.userData={...o.userData,placa:true};g.add(n)}});
     }
-    const hit=new THREE.Mesh(plane,none);hit.scale.set(W,ROOF,1);hit.position.set(0,ROOF/2,.004);hit.userData={bay:i};g.add(hit);
+    const hit=new THREE.Mesh(plane,none);hit.scale.set(w,ROOF,1);hit.position.set(0,ROOF/2,.004);hit.userData={bay:i};g.add(hit);
     scene.add(g);return{g,d,books,cx:0}};
 
   const rebuild=()=>{
     if(sobre){sobre=null;onNota(null)}
     for(const c of covers.values())c.fit.clear();
     for(const b of bays){scene.remove(b.g);b.g.traverse(o=>{if(!o.isMesh||o.userData.fijo)return;if(o.geometry!==plane&&o.geometry!==cube)o.geometry.dispose();if(o.geometry===plane&&![aoM,none].includes(o.material)){o.material.map?.dispose();o.material.dispose()}})}
-    const alto=1024*RH/(W*322/ANCHO);for(letra=Math.floor((alto-44)/2);letra>40&&!data.every(d=>filasDe(d.name,letra,ancho(d)));letra-=2);bays=data.map(build);place();paint()};
+    const alto=1024*RH/(W*322/ANCHO);for(letra=Math.floor((alto-44)*.435);letra>40&&!data.every(d=>esMural(d)||filasDe(d.name,letra,ancho(d)));letra-=2);bays=data.map(build);place();paint()};
 
   // Cámara: posición (x,y) y distancia d a la pared
   const at={x:0,y:1.7,d:9},to={x:0,y:1.7,d:9};let total=3.5,D=9;
   const near=()=>Math.min(D*.8,Math.max(W*1.12/2/TAN/(view.w/view.h),.42/TAN));
-  const clamp=o=>{o.d=Math.min(D,Math.max(.62,o.d));const hh=o.d*TAN;o.y=Math.min(LOW+total-hh,Math.max(LOW+hh,o.y));const hw=hh*view.w/view.h;if(data.length)o.x=Math.min(o.x,(data.length-.5+LADO/2)*W-hw);o.x=Math.max(o.x,hw-W/2-LADO/2*W)};
-  const place=()=>{const w=(x,n)=>x+n*W*Math.max(0,Math.round((at.x-x)/n/W));bays.forEach((b,i)=>{const x=b.g.position.x=i*W;b.g.visible=Math.abs(x-at.x)<D*TAN*view.w/view.h+W*2});for(const p of props)p.o.position.x=w(p.f(),p.o.luz||12);const sx=Math.round(at.x/W)*W;if(sx!==sunX){sunX=sx;sun.position.set(sx-3.2,5.6,7.5);sun.target.position.set(sx,1.3,0);gl.shadowMap.needsUpdate=true}};
+  const clamp=o=>{o.d=Math.min(D,Math.max(.62,o.d));const hh=o.d*TAN;o.y=Math.min(LOW+total-hh,Math.max(LOW+hh,o.y));const hw=hh*view.w/view.h;if(data.length)o.x=Math.min(o.x,X(data.length-.5)+LADO/2*W-hw);o.x=Math.max(o.x,hw-W/2-LADO/2*W)};
+  const place=()=>{const aqui=N(at.x),w=(x,n)=>{const u=x/W;return X(u+n*Math.max(0,Math.round((aqui-u)/n)))};bays.forEach((b,i)=>{const x=b.g.position.x=X(i);b.g.visible=Math.abs(x-at.x)<D*TAN*view.w/view.h+W*2});for(const p of props)p.o.position.x=w(p.f(),p.o.luz||12);const sx=Math.round(at.x/W)*W;if(sx!==sunX){sunX=sx;sun.position.set(sx-3.2,5.6,7.5);sun.target.position.set(sx,1.3,0);gl.shadowMap.needsUpdate=true}};
   let faded=-1,seen=true;
   const fade=()=>{const a=Math.min(1,Math.max(0,(at.d/D-.62)/.25));if(a===faded&&props.length===fade.n)return;faded=a;fade.n=props.length;if(a>.5!==seen){seen=a>.5;gl.shadowMap.needsUpdate=true}for(const {o} of props){if(o.userData.siempre||o.luz)continue;o.visible=a>0;o.traverse(m=>{if(m.isMesh){m.material.transparent=a<1;m.material.opacity=a;m.castShadow=a>.5&&!m.userData.sinSombra}if(m.isSprite)m.material.opacity=a})}};
   // Ancho de cada estantería: caben enteras las abiertas y, si hay más a la derecha, asoma la siguiente para que se intuya que la pared sigue
   const ASOMA=.42,MIN=1.08,MAX=1.7;
-  const medida=()=>{const libre=view.w/((view.h-view.top)/(ROOF-LOW)),n=5,mas=data.length>n;
+  const medida=()=>{const libre=view.w/((view.h-view.top)/(ROOF-LOW)),n=borde(Math.min(5,data.length))+.5+Math.max(0,5-data.length),mas=data.length>5;
     if(!mas&&libre/(n+LADO)>=MIN)return Math.min(MAX,libre/(n+LADO));
     if(mas&&libre/(n+LADO+ASOMA)>=MIN)return Math.min(MAX,libre/(n+LADO+ASOMA));
     const v=libre/MIN-LADO,f=v%1;return f>.3&&f<.85||v<1?MIN:Math.min(MAX,libre/(Math.max(1,Math.floor(v-.3))+LADO+ASOMA))};
@@ -127,9 +132,9 @@ export function crearEscena(canvas,{onLibro,onVista,onLista,onNota},tema){
   const apunta=h=>{const b=h?.object.userData.book,ok=b?.nube&&at.d<D*.7;if(!ok){if(sobre){sobre=null;onNota(null)}return}if(sobre?.b===b)return;const f=bays[h.object.userData.bay].books.find(x=>x.b===b);sobre={b,o:f.o};nube()};
   let far=null;
   const report=()=>{const f=to.d>D*.9;if(f!==far)onVista(far=f)};
-  let last=0,vivo=0;const RITMO=matchMedia('(pointer:coarse)').matches?80:45; // el gato, el vaho y las luces se mueven a pocos fotogramas para no gastar batería
+  let last=0,vivo=0,abierta=true;const RITMO=matchMedia('(pointer:coarse)').matches?80:45; // el gato, el vaho y las luces se mueven a pocos fotogramas para no gastar batería
   const tick=t=>{
-    requestAnimationFrame(tick);const dt=Math.min(.12,(t-last)/1000);last=t;if(canvas.hidden)return;
+    if(!abierta)return;requestAnimationFrame(tick);const dt=Math.min(.12,(t-last)/1000);last=t;if(canvas.hidden)return;
     const dx=to.x-at.x,dy=to.y-at.y,dd=to.d-at.d;
     if(Math.abs(dx)+Math.abs(dy)+Math.abs(dd)>.0006){const k=calm?1:1-Math.exp(-dt*7);at.x+=dx*k;at.y+=dy*k;at.d+=dd*k;place();fade();dirty=Math.max(dirty,1)}
     if(!calm&&t-vivo>RITMO&&faded>0&&!document.querySelector('dialog[open],.pagina:not([hidden])')){vivo=t;const hw=at.d*TAN*view.w/view.h+.5;for(const {o} of props)if(o.userData.vivo&&Math.abs(o.position.x-at.x)<hw){o.userData.vivo(t/1000,faded);dirty=Math.max(dirty,1)}}
@@ -160,7 +165,7 @@ export function crearEscena(canvas,{onLibro,onVista,onLista,onNota},tema){
   canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')apunta(null)});
   canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
   canvas.addEventListener('wheel',e=>{e.preventDefault();const m=e.deltaMode?30:1;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){to.x+=(e.deltaX||e.deltaY)*m*unit();clamp(to);return}zoom(Math.exp(Math.max(-90,Math.min(90,e.deltaY*m))*.0022),e.clientX,e.clientY)},{passive:false});
-  new ResizeObserver(layout).observe(canvas);
+  const mira=new ResizeObserver(layout);mira.observe(canvas);
   requestAnimationFrame(tick);
 
   return{
@@ -169,9 +174,10 @@ export function crearEscena(canvas,{onLibro,onVista,onLista,onNota},tema){
     lejos(){go(0,1.6,D)},
     bay(i,y=2.4){go(near0(i),y,near())},
     libro(id,i){const f=bays[i]?.books.find(x=>x.b.id===id);if(f)go(near0(i),f.y-.03,near())},
-    mover(n){const m=to.d>D*.9?to.x+n*W:(Math.round(to.x/W)+n)*W;go(m,to.y,to.d)},
+    mover(n){const m=to.d>D*.9?to.x+n*W:X(Math.min(data.length-1,Math.max(0,Math.round(N(to.x))+n)));go(m,to.y,to.d)},
     subir(n){go(to.x,to.y+n*.48,to.d)},
     acercar(f){const r=canvas.getBoundingClientRect();zoom(f,r.left+r.width/2,r.top+r.height/2)},
+    cierra(){abierta=false;mira.disconnect();onNota(null);scene.traverse(o=>{if(o.isMesh)o.geometry.dispose()});pm.dispose();gl.dispose();gl.forceContextLoss()},
     estado:()=>({W,visibles:view.w*2*to.d*TAN/view.h/W,lejos:to.d>D*.9,info:gl.info.render})
   };
 }

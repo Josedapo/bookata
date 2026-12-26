@@ -12,7 +12,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
 .sec{min-height:44px;padding:6px 16px;border:2px solid var(--linea);border-radius:14px;background:#fff;font-weight:700}.sec:hover{border-color:var(--azul);background:var(--claro)}
 .quiet{min-height:44px;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:8px;color:var(--azul);font-weight:700}.quiet.mal{color:var(--rojo)}
 header{position:fixed;z-index:3;inset:0 0 auto;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,480px) minmax(max-content,1fr);align-items:center;gap:20px;padding:12px 20px;background:var(--papel);border-bottom:5px solid var(--sol)}
-.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;justify-self:start}.logo img{width:46px;height:46px}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;justify-self:start}.logo img{width:52px;height:46px;object-fit:contain}
 .logo b{display:block;font:600 23px/1.05 var(--tit)}.logo small{display:block;font-size:15px;line-height:1.2;color:var(--gris)}
 .find{position:relative}.find input{width:100%;height:50px;border-radius:16px;border:2px solid var(--azul);background:#fff;padding:0 18px}.find input::placeholder{color:var(--gris);opacity:1}
 .yo{justify-self:end;display:flex;align-items:center;gap:10px}.yo b{font:600 18px var(--tit)}
@@ -35,7 +35,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 /* Entrada */
 #entrada{background:#8fd0e6}
 #entrada .centro{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:32px;padding-block:36px}
-.titular{display:flex;align-items:center;gap:22px}.titular img{width:clamp(76px,11vw,128px)}.titular h1{font-size:clamp(38px,6.6vw,76px)}.titular p{margin:6px 0 0;font:500 clamp(19px,2.4vw,27px)/1.2 var(--tit)}
+.titular{display:flex;align-items:center;gap:22px}.titular .libro{width:clamp(84px,13vw,160px)}.titular h1{display:flex;flex-wrap:wrap;align-items:center;gap:4px .28em;font-size:clamp(34px,5.4vw,64px)}.titular h1 img{height:1.2em;width:auto}.titular h1 span{white-space:nowrap}.titular h1 i{font-style:normal}.titular p{margin:6px 0 0;font:500 clamp(19px,2.4vw,27px)/1.2 var(--tit)}
 .puertas{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .puerta{min-height:clamp(150px,27vh,230px);padding:26px 28px;border:0;border-radius:26px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;transition:transform .16s}.puerta{position:relative}
 .puerta b{font:600 clamp(26px,3.6vw,40px)/1.08 var(--tit)}.puerta span{font-size:19px}.puerta.p{background:var(--sol)}.puerta.a{background:#fff}
@@ -72,3 +72,11 @@ details{border-top:2px solid #e3eaf0;padding:12px 0}summary{cursor:pointer;font-
 .abookata{text-align:center;margin:18px 0 0}.abookata a{color:inherit;font-weight:700}
 .pronto{position:absolute;top:18px;right:18px;background:#22304f;color:#fff;font:700 15px/1 Nunito,sans-serif;padding:8px 14px;border-radius:99px}
 @media(max-width:640px){.pronto{position:static;align-self:flex-start}}
+/* Colores de la página según el curso (ambientes.js) */
+body[data-nivel="0"]{--sol:#ffc2cf;--claro:#fdeef2}body[data-nivel="1"]{--azul:#176f66;--sol:#ffd034;--claro:#def3ef}
+body[data-nivel="3"]{--azul:#234b5a;--sol:#d9a64a;--papel:#f7f4ec;--claro:#e3ecee;--tit:"Nunito",Candara,sans-serif}
+body[data-nivel="4"]{--ink:#2b1c12;--azul:#20392f;--sol:#c39a4e;--papel:#f8f1e1;--claro:#ece4cf;--linea:#cdbf9f;--tit:"Literata",Georgia,serif}
+body[data-nivel] .btn:not(.sol,.si):hover{background:var(--azul);filter:brightness(1.25)}
+.salas{border:0;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.salas label{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:10px 14px;border-radius:16px;border:3px solid transparent;border-left:14px solid var(--c);background:#fff;cursor:pointer}.salas input{position:absolute;opacity:0}.salas b{font:600 18px/1.15 var(--tit)}.salas small{font-size:15px;line-height:1.2;color:var(--gris)}.salas label:has(:checked){border-color:var(--ink);border-left-color:var(--c);background:#fff7dc}.salas label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+@media(max-width:900px){.salas{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.titular{gap:14px}.titular h1 i{display:none}}
