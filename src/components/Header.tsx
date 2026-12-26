@@ -132,7 +132,10 @@ export default function Header() {
               Colecciones
             </Link>
             {SCHOOL_PLAN_URL && (
-              <a href={SCHOOL_PLAN_URL} className={navLink}>
+              <a
+                href={SCHOOL_PLAN_URL}
+                className="whitespace-nowrap rounded-full bg-gold px-4 py-1.5 text-sm font-bold text-ink transition-opacity hover:opacity-90"
+              >
                 {SCHOOL_PLAN_LABEL}
               </a>
             )}
@@ -242,7 +245,7 @@ export default function Header() {
             {SCHOOL_PLAN_URL && (
               <a
                 href={SCHOOL_PLAN_URL}
-                className="block border-t border-ink-line/50 py-3.5 font-display text-xl font-semibold text-on-ink"
+                className="my-2 block rounded-2xl bg-gold px-4 py-3.5 font-display text-xl font-bold text-ink"
               >
                 {SCHOOL_PLAN_LABEL}
               </a>

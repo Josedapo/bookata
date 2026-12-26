@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   // Old URLs of books whose title was corrected, so search results and shared links keep working.
   async redirects() {
     return [
+      // Static page in public/: Next does not serve a folder's index.html by itself.
+      { source: "/plan-lector", destination: "/plan-lector/index.html", permanent: false },
       {
         source: "/libro/los-dectives-zopencos-el-monstruo-del-rio-nesi",
         destination: "/libro/los-detectives-zopencos-el-monstruo-del-rio-nesi",

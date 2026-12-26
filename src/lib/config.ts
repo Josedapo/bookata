@@ -5,11 +5,12 @@ export const BASE_URL = "https://bookata.es";
 export const SITE_NAME = "Bookata";
 
 /**
- * Header tab to the reading-plan site for schools, a separate project of the owner. While the
- * URL is empty the tab is not shown: set it once that site is published.
+ * Highlighted header tab to the reading plan for schools, a section of Bookata: a self-contained
+ * static page in public/plan-lector, adapted from the owner's own project. Its assets are
+ * relative, so link to index.html, not the folder. An empty URL hides the tab.
  */
 export const SCHOOL_PLAN_LABEL = "Plan lector para centros educativos";
-export const SCHOOL_PLAN_URL: string = "";
+export const SCHOOL_PLAN_URL: string = "/plan-lector/index.html";
 
 /**
  * Site owner for the legal pages (LSSI art. 10, RGPD art. 13). Confirmed by

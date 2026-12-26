@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan Lector - Bookatas para colegios e institutos</title>
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=4">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="sala" aria-label="Biblioteca de la clase. Arrastra para recorrerla y usa la rueda para acercarte."></canvas>
+<header id="cabe">
+  <button class="logo" type="button" data-a="lejos"><img src="logo.svg" alt=""><span><b id="tclase"></b><small id="tcole"></small></span></button>
+  <div class="find"><input id="q" type="search" autocomplete="off" aria-label="Buscar un libro"><div id="res" hidden></div></div>
+  <div class="yo" id="yo"></div>
+</header>
+<nav class="mandos" aria-label="Moverse por la biblioteca">
+  <button type="button" data-a="izq" aria-label="Ir a la izquierda"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" data-a="menos" aria-label="Alejarse"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button type="button" data-a="lejos" id="todo" hidden>Ver todo</button>
+  <button type="button" data-a="mas" aria-label="Acercarse"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button type="button" data-a="der" aria-label="Ir a la derecha"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="lista" id="lista" aria-label="Libros de la biblioteca"></div>
+<div id="nube" aria-hidden="true"></div>
+<div id="espera">Abriendo la biblioteca…</div>
+<main class="pagina" id="entrada"></main>
+<section class="pagina" id="panel" hidden></section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<div id="carnes"></div>
+<script type="module" src="app.js?v=11"></script>
+</body>
+</html>
