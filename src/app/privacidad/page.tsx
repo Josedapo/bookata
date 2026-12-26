@@ -50,6 +50,15 @@ export default function PrivacidadPage() {
           Bookata hacia Amazon, que trata tus datos según su propia política
           de privacidad.
         </li>
+        <li>
+          <strong>Demostración del plan lector para centros educativos.</strong>{" "}
+          No pide registro ni datos personales. Lo que escribas en ella se
+          guarda solo en tu navegador y no llega a Bookata. Para mostrarla, tu
+          navegador se conecta a Google Fonts (tipos de letra), jsDelivr
+          (programas y diccionario) y Open Library (portadas y buscador), que
+          reciben datos técnicos como tu dirección IP. Si usas el buscador,
+          Open Library recibe también el texto que buscas.
+        </li>
       </ul>
 
       <h2>Base legal</h2>
@@ -57,14 +66,16 @@ export default function PrivacidadPage() {
         La analítica se basa en tu consentimiento (artículo 6.1.a del RGPD),
         que puedes retirar en cualquier momento desde la{" "}
         <Link href="/cookies">política de cookies</Link>. Los datos técnicos
-        de alojamiento se tratan por el interés legítimo en servir el sitio de
-        forma segura (artículo 6.1.f del RGPD).
+        de alojamiento y de la demostración del plan lector se tratan por el
+        interés legítimo en servir el sitio de forma segura y mostrar sus
+        contenidos (artículo 6.1.f del RGPD).
       </p>
 
       <h2>Destinatarios</h2>
       <p>
-        Google (Google Analytics) y Vercel, como proveedores del servicio.
-        Ambos pueden tratar datos fuera del Espacio Económico Europeo con las
+        Google (Google Analytics) y Vercel, como proveedores del servicio, y,
+        solo en la demostración del plan lector, Google Fonts, jsDelivr y Open
+        Library. Pueden tratar datos fuera del Espacio Económico Europeo con las
         garantías previstas en el RGPD. No se venden ni se ceden datos a nadie
         más.
       </p>

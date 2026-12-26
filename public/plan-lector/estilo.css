@@ -71,3 +71,4 @@ details{border-top:2px solid #e3eaf0;padding:12px 0}summary{cursor:pointer;font-
 @media print{html,body{overflow:visible;height:auto;background:#fff}body>*:not(#carnes){display:none!important}#carnes{display:grid!important;grid-template-columns:1fr 1fr;gap:6mm}#carnes div{border:1px dashed #555;padding:6mm;break-inside:avoid}#carnes p{margin:0}#carnes b{display:block;font:600 20pt var(--tit)}#carnes code{font:600 17pt var(--tit)}}
 .abookata{text-align:center;margin:18px 0 0}.abookata a{color:inherit;font-weight:700}
 .pronto{position:absolute;top:18px;right:18px;background:#22304f;color:#fff;font:700 15px/1 Nunito,sans-serif;padding:8px 14px;border-radius:99px}
+@media(max-width:640px){.pronto{position:static;align-self:flex-start}}
