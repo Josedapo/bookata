@@ -8,7 +8,7 @@ import {personajesDe,nombrePj,caraPj} from './personajes.js?v=1';
 import {nivelDe,escenarioDe} from './escenarios.js?v=3';
 import {crearEscena} from './escena.js?v=7';
 import {seccion,acciones} from './premium.js?v=21';
-import {presenta} from './presenta.js?v=3';
+import {presenta} from './presenta.js?v=6';
 import {escuela} from './escuela.js?v=15';
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -79,7 +79,7 @@ const entrada=(v='inicio')=>{
   const volver='<button class="quiet" type="button" data-a="inicio">Volver al principio</button>';
   e.innerHTML=`<div class="centro">${v==='inicio'?`
     <div class="titular"><img class="libro" src="bookata-libro.png" alt=""><div><h1><img src="bookata-letras.png" alt="Bookata"><span><i>-</i> Plan Lector</span></h1><p>Para colegios e institutos</p></div></div>
-    <div class="puertas"><button class="puerta p" type="button" data-a="${ABIERTO?'soyprofe':'pronto'}"><b>¿Eres profesor?</b><span>Crea la biblioteca de tu curso</span></button>
+    <div class="puertas"><button class="puerta p" type="button" data-a="${ABIERTO?'soyprofe':'pronto'}"><b>¿Eres profe?</b><span>Crea la biblioteca de tu curso</span></button>
     <button class="puerta a" type="button" data-a="${ABIERTO?'soyalumno':'pronto'}"><b>¿Eres alumno o alumna?</b><span>Entra con la contraseña de tu curso</span></button></div>
     ${ABIERTO?`${presenta}<div class="ej"><p>Es una demostración. Elige un curso y entra en una clase inventada:</p>${SALAS.map(([g,l])=>`<fieldset class="salas s${l.length}"><legend>${g}</legend>${l.map(([k,t,n,c])=>`<label style="--c:${c}"><input type="radio" name="sala" value="${k}"${k===ejCurso?' checked':''}><b>${t}</b><small>${n}</small></label>`).join('')}</fieldset>`).join('')}<button class="sec" type="button" data-a="ej" data-r="profe">Como profe</button><button class="sec" type="button" data-a="ej" data-r="alumno">Como alumno</button></div><p class="abookata">Lo que pruebes se queda en tu navegador. No escribas datos reales de alumnos.</p>`:''}<p class="abookata"><a href="/">Volver a Bookata</a></p>`
   :v==='alumno'?`<form class="hoja" id="fcod"><h2>Escribe la contraseña de la biblioteca de tu curso</h2><p>Te la tiene que pasar tu profe.</p><label class="lab" for="cod">Contraseña</label><input class="field codigo" id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: MONTALBAN-5187"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar</button>${volver}</div></form>`
