@@ -52,12 +52,14 @@ export default function PrivacidadPage() {
         </li>
         <li>
           <strong>Demostración del plan lector para centros educativos.</strong>{" "}
-          No pide registro ni datos personales. Lo que escribas en ella se
-          guarda solo en tu navegador y no llega a Bookata. Para mostrarla, tu
+          No pide registro ni datos personales. Las valoraciones de libros se
+          guardan solo en tu navegador y no llegan a Bookata. Para mostrarla, tu
           navegador se conecta a Google Fonts (tipos de letra), jsDelivr
-          (programas y diccionario) y Open Library (portadas y buscador), que
-          reciben datos técnicos como tu dirección IP. Si usas el buscador,
-          Open Library recibe también el texto que buscas.
+          (programas) y Open Library (portadas y buscador), que reciben datos
+          técnicos como tu dirección IP. Si usas el buscador, Open Library y
+          Bookata reciben también el texto que buscas. Bookata lo consulta en
+          Google Books desde su propio servidor, sin enviar a Google tu
+          dirección IP.
         </li>
       </ul>
 
@@ -74,8 +76,8 @@ export default function PrivacidadPage() {
       <h2>Destinatarios</h2>
       <p>
         Google (Google Analytics) y Vercel, como proveedores del servicio, y,
-        solo en la demostración del plan lector, Google Fonts, jsDelivr y Open
-        Library. Pueden tratar datos fuera del Espacio Económico Europeo con las
+        solo en la demostración del plan lector, Google Fonts, Google Books,
+        jsDelivr y Open Library. Pueden tratar datos fuera del Espacio Económico Europeo con las
         garantías previstas en el RGPD. No se venden ni se ceden datos a nadie
         más.
       </p>

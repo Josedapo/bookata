@@ -19,7 +19,7 @@ export const SCHOOL_PLAN_URL: string = "/plan-lector/index.html";
  */
 export const LEGAL_OWNER = "Raúl Poveda";
 export const CONTACT_EMAIL = "contactojuglar@gmail.com";
-export const LEGAL_UPDATED = "24 de septiembre de 2026";
+export const LEGAL_UPDATED = "27 de diciembre de 2026";
 
 /**
  * The one description of what Bookata is. AI engines resolve entities before

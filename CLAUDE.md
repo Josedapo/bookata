@@ -33,6 +33,8 @@ Bookata (bookata.es): curated children's and young adult book recommendations si
 - **Content advisories:** the "Antes de comprarlo" box on a book page comes from `src/data/advisories.ts`, keyed by slug. The wording is the owner's; keep its recommended age consistent with the book's age range in the Excel
 - **Affiliate links:** every new book's Amazon link must carry the same affiliate tag as the existing ones; check an existing link in the Excel before adding books
 - **Hero backdrop:** `scripts/build-hero.py` composes it from real covers; re-run after adding books
+- **School plan API:** `src/app/api/plan-lector/` holds the only two on-demand routes, a Google Books proxy (needs the secret `GOOGLE_BOOKS_KEY`; without it the search falls back to Open Library) and a proxy for Google's covers. Pupils' browsers must never call Google Books directly
+- **School plan is closed to the public until launch:** visitors only see the entrance with a "Próximamente" dialog. `ABIERTO` in `public/plan-lector/app.js` opens it on localhost and for the owner's private link (only its hash is in the repo; never commit the code itself). It is a curtain, not security
 - **Cover host:** `next.config.ts` `images.remotePatterns` allows only `m.media-amazon.com`. A cover on any other host gets a 400 from the image optimizer; a new host needs a new remote pattern, which also widens what anyone can make the optimizer fetch
 
 ## Commands

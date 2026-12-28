@@ -122,10 +122,52 @@ export const CATALOGO=[
  ["Policán 10: Madres borrascosas", "Dav Pilkey", 7, 13996798, "/works/OL22017172W"],
  ["Policán 11: Veinte mil pulgas de viaje submarino", "Dav Pilkey", 7, 14570277, "/works/OL28801103W"],
  ["Policán 12: El pestazo escarlata", "Dav Pilkey", 7, null, null],
- ["Policán 13: Érase una vez Joselito", "Dav Pilkey", 7, null, null]
+ ["Policán 13: Érase una vez Joselito", "Dav Pilkey", 7, null, null],
+ ["Don Quijote de la Mancha", "Miguel de Cervantes", 16, 15098694, "/works/OL503666W"],
+ ["Lazarillo de Tormes", "Anónimo", 16, 4904005, "/works/OL7985084W"],
+ ["La vida es sueño", "Pedro Calderón de la Barca", 16, 14849544, "/works/OL10341558W"],
+ ["El perro del hortelano", "Lope de Vega", 16, 8361295, "/works/OL914694W"],
+ ["Rimas y leyendas", "Gustavo Adolfo Bécquer", 16, 1047732, "/works/OL629345W"],
+ ["Don Juan Tenorio", "José Zorrilla", 16, 13880034, "/works/OL831188W"],
+ ["Odisea", "Homero", 16, 13830275, "/works/OL21931788W"],
+ ["Macbeth", "William Shakespeare", 16, 9020792, "/works/OL258744W"],
+ ["Jane Eyre", "Charlotte Brontë", 16, 15131592, "/works/OL1095427W"],
+ ["Sentido y sensibilidad", "Jane Austen", 16, 12856332, "/works/OL66562W"],
+ ["El extraño caso del doctor Jekyll y míster Hyde", "Robert Louis Stevenson", 16, 12810757, "/works/OL24156W"],
+ ["El retrato de Dorian Gray", "Oscar Wilde", 16, 14314719, "/works/OL8193416W"],
+ ["El conde de Montecristo", "Alejandro Dumas", 16, 15137180, "/works/OL36287W"],
+ ["Zalacaín el aventurero", "Pío Baroja", 16, 10371479, "/works/OL8253726W"],
+ ["El viejo y el mar", "Ernest Hemingway", 16, 12726678, "/works/OL63073W"],
+ ["Relato de un náufrago", "Gabriel García Márquez", 16, 9486827, "/works/OL274550W"],
+ ["El mundo de Sofía", "Jostein Gaarder", 16, 4914184, "/works/OL922430W"],
+ ["Fundación", "Isaac Asimov", 16, 5277633, "/works/OL46125W"],
+ ["Dune", "Frank Herbert", 16, 15278237, "/works/OL893414W"],
+ ["El Señor de los Anillos: La Comunidad del Anillo", "J. R. R. Tolkien", 16, 13119311, "/works/OL27513W"],
+ ["Campos de Castilla", "Antonio Machado", 17, 1047499, "/works/OL1344024W"],
+ ["San Manuel Bueno, mártir", "Miguel de Unamuno", 17, 15090458, "/works/OL503616W"],
+ ["Romancero gitano", "Federico García Lorca", 17, 13499564, "/works/OL10342791W"],
+ ["Historia de una escalera", "Antonio Buero Vallejo", 17, 8068547, "/works/OL981124W"],
+ ["Réquiem por un campesino español", "Ramón J. Sender", 17, 14575324, "/works/OL913741W"],
+ ["Los santos inocentes", "Miguel Delibes", 17, 15158079, "/works/OL1338306W"],
+ ["Entre visillos", "Carmen Martín Gaite", 17, 15095532, "/works/OL17956667W"],
+ ["Soldados de Salamina", "Javier Cercas", 17, 12856695, "/works/OL1647068W"],
+ ["El infinito en un junco", "Irene Vallejo", 17, 14092108, "/works/OL20770492W"],
+ ["El coronel no tiene quien le escriba", "Gabriel García Márquez", 17, 15182514, "/works/OL274509W"],
+ ["El Aleph", "Jorge Luis Borges", 17, 13937129, "/works/OL110969W"],
+ ["Ficciones", "Jorge Luis Borges", 17, 13129934, "/works/OL110971W"],
+ ["El extranjero", "Albert Camus", 17, 15241844, "/works/OL1230613W"],
+ ["El gran Gatsby", "F. Scott Fitzgerald", 17, 12460229, "/works/OL468431W"],
+ ["Crimen y castigo", "Fiódor Dostoievski", 17, 14029399, "/works/OL166894W"],
+ ["El proceso", "Franz Kafka", 17, 12724240, "/works/OL498463W"],
+ ["Una habitación propia", "Virginia Woolf", 17, 14052170, "/works/OL39379W"],
+ ["Las ciudades invisibles", "Italo Calvino", 17, 1047639, "/works/OL15297W"],
+ ["El hombre en busca de sentido", "Viktor Frankl", 17, 14555493, "/works/OL1268413W"],
+ ["Sapiens", "Yuval Noah Harari", 17, 7387235, "/works/OL17075811W"]
 ].map(([title,author,edad,cover,ol],i)=>({id:'c'+i,title,author,edad,cover,ol}));
 // Desde «Crepúsculo», títulos que están solo para reconocer su edad o para que el buscador los encuentre: no se proponen
 const HASTA=CATALOGO.findIndex(c=>c.title==='Crepúsculo');
+// Lecturas de Bachillerato: van al final para no cambiar la numeración de las clases ya guardadas
+const BACH=CATALOGO.findIndex(c=>c.title==='Don Quijote de la Mancha');
 
 const apellido=a=>plano(a).split(' ').pop();
 // Busca un libro en el catálogo por su ficha o por título y autoría; sin autoría, basta con el título
@@ -133,17 +175,4 @@ export const enCatalogo=b=>CATALOGO.find(c=>b.id===c.id||c.ol&&(b.id===c.ol||b.o
 // Otro número de una serie del catálogo («Diario de Greg 2») es un libro distinto, pero comparte la edad
 export const edadSerie=b=>CATALOGO.find(c=>{const t=plano(b.title),k=plano(c.title);return k.length>6&&t.startsWith(k+' ')&&/^\d/.test(t.slice(k.length+1))&&!!b.author&&plano(b.author).includes(apellido(c.author))})?.edad;
 // Hasta 20 propuestas para una clase: ninguna supera la edad de los más pequeños, y primero las más cercanas a ella
-export const propuestas=edad=>CATALOGO.slice(0,HASTA).filter(c=>c.edad<=edad&&c.edad>=Math.min(edad-3,12)).sort((a,b)=>b.edad-a.edad).slice(0,20).map(c=>c.id);
-
-export const PREGUNTAS=[
- '¿Qué personaje te ha gustado más? ¿Y por qué?',
- 'Piensa en un nuevo final y escríbelo.',
- '¿Qué parte del libro te ha sorprendido más? Cuéntala.',
- 'Si pudieras hacerle una pregunta a un personaje, ¿cuál sería? ¿Qué crees que te contestaría?',
- 'Cuenta de qué trata el libro a alguien que no lo conoce, sin desvelar el final.',
- '¿Dónde ocurre la historia? Describe ese lugar.',
- '¿Qué problema aparece en el libro y cómo intentan resolverlo?',
- '¿En qué te pareces, o no te pareces nada, a uno de los personajes?',
- '¿A quién le recomendarías este libro? Explica por qué.',
- '¿Qué momento te ha hecho reír, te ha dado miedo o te ha emocionado? Cuéntalo.'
-];
+export const propuestas=edad=>CATALOGO.filter((c,i)=>(i<HASTA||i>=BACH)&&c.edad<=edad&&c.edad>=Math.min(edad-3,12)).sort((a,b)=>b.edad-a.edad).slice(0,20).map(c=>c.id);
