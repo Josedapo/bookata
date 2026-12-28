@@ -106,6 +106,7 @@ body[data-nivel] .btn:not(.sol,.si):hover{background:var(--azul);filter:brightne
 /* Presentación de la portada (presenta.js) */
 .quees{display:grid;grid-template-columns:1fr 1.05fr;background:var(--ink);color:#fff;border-radius:26px;overflow:hidden}
 .qtexto{padding:clamp(24px,4vw,44px);align-self:center}.qtexto h2{font-size:clamp(30px,4vw,44px);text-wrap:balance}.qtexto p{margin:16px 0 0;font-size:19px}.qtexto p{text-wrap:pretty}.qtexto .qlema{text-wrap:balance;font:500 clamp(21px,2.3vw,25px)/1.25 var(--tit);color:var(--sol)}
+.qtexto{position:relative}.qflecha{display:block;width:min(270px,78%);margin:18px 0 0 auto;overflow:visible;fill:none;stroke:var(--sol);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .qvista{position:relative;min-height:100%;aspect-ratio:560/443;overflow:hidden}.qvista figure{position:absolute;inset:0;margin:0;opacity:0;animation:qpasa 25s calc(var(--i)*5s) infinite}.qvista img{width:100%;height:100%;object-fit:cover;display:block}
 .qvista figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);padding:7px 14px;border-radius:12px;font-size:16px}
 .qvista figure:first-child{animation-name:qpasa1}
@@ -117,5 +118,5 @@ body[data-nivel] .btn:not(.sol,.si):hover{background:var(--azul);filter:brightne
 .qbusca{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:11px 14px;font-weight:700;font-size:18px}.qbusca::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--ink);margin-left:3px;vertical-align:-.18em;animation:qcur 1.1s steps(1) infinite}@keyframes qcur{50%{opacity:0}}
 .qop{background:#fff;border-radius:11px;padding:6px 12px}.qop.si{background:var(--verde);color:#fff;font-weight:700}.qop.si::after{content:"✓";float:right}
 .qmini.qvoto{display:grid;grid-template-columns:72px 1fr;align-items:center;align-content:center;gap:8px 14px}.qvoto img{width:72px;height:72px;object-fit:contain}.qnota{font:600 46px/1 var(--tit)}.qlibro{grid-column:1/-1;font-size:18px;font-weight:800}.qvoto q{grid-column:1/-1;background:#fff;border-radius:12px;padding:7px 12px;line-height:1.25;quotes:"«" "»"}
-@media(max-width:760px){.quees{grid-template-columns:1fr}.qvista{order:-1}.qpasos{grid-template-columns:1fr;gap:30px}.qmini{height:auto;min-height:120px}.qpasos li{gap:12px}}
+@media(max-width:760px){.quees{grid-template-columns:1fr}.qflecha{position:absolute;right:2px;top:44px;width:96px;margin:0;rotate:-90deg;stroke-width:12}.qvista{order:-1}.qpasos{grid-template-columns:1fr;gap:30px}.qmini{height:auto;min-height:120px}.qpasos li{gap:12px}}
 @media(prefers-reduced-motion:reduce){.qvista figure,.qbusca::after{animation:none}.qvista figure:first-child{opacity:1}}

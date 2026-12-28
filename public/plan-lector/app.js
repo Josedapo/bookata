@@ -8,7 +8,7 @@ import {personajesDe,nombrePj,caraPj} from './personajes.js?v=1';
 import {nivelDe,escenarioDe} from './escenarios.js?v=3';
 import {crearEscena} from './escena.js?v=7';
 import {seccion,acciones} from './premium.js?v=21';
-import {presenta} from './presenta.js?v=6';
+import {presenta} from './presenta.js?v=8';
 import {escuela} from './escuela.js?v=15';
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
