@@ -7,7 +7,8 @@ import {ejemplo} from './ejemplo.js?v=6';
 import {personajesDe,nombrePj,caraPj} from './personajes.js?v=1';
 import {nivelDe,escenarioDe} from './escenarios.js?v=3';
 import {crearEscena} from './escena.js?v=7';
-import {cinta,seccion,acciones} from './premium.js?v=20';
+import {seccion,acciones} from './premium.js?v=21';
+import {presenta} from './presenta.js?v=1';
 import {escuela} from './escuela.js?v=15';
 
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +29,7 @@ const cursoEscolar=()=>{const d=new Date(),y=d.getFullYear()-(d.getMonth()<7?1:0
 const azar=n=>[...crypto.getRandomValues(new Uint32Array(n))].map(x=>x%10).join('');
 const igual=s=>plano(s).replace(/ /g,'').toUpperCase();
 const base=c=>{const p=plano(c.cole).split(' ').filter(w=>!/^(colegio|escuela|instituto|ceip|cp|ies|cpr|cra|ceipso|publico|concertado|de|del|la|el|los|las|y)$/.test(w));return(p.join('').slice(0,12)||'COLE').toUpperCase()+'-'+igual(nomClase(c))};
-const nuevoCodigo=(c,pre='')=>{let k;do k=`${base(c)}-${pre}${azar(pre?8:6)}`;while(busca(k));return k};
+const nuevoCodigo=(c,pre='')=>{let k;do k=pre?`${base(c)}-${pre}${azar(8)}`:`${base(c).replace(/-[^-]*$/,'')}-${azar(4)}`;while(busca(k));return k};
 const busca=k=>{k=igual(k);if(!k)return null;for(const c of st.clases){if(igual(c.codigo||'')===k)return{clase:c.id,rol:'alumno'};if(igual(c.profe||'')===k)return{clase:c.id,rol:'profe'}}return null};
 
 const HUECOS=[0,1,2,3,5,6,7,9,10,11,4,8,12,13,14]; // las recomendaciones no llegan llenas: quedan sitios libres repartidos
@@ -78,12 +79,12 @@ const entrada=(v='inicio')=>{
   const volver='<button class="quiet" type="button" data-a="inicio">Volver al principio</button>';
   e.innerHTML=`<div class="centro">${v==='inicio'?`
     <div class="titular"><img class="libro" src="bookata-libro.png" alt=""><div><h1><img src="bookata-letras.png" alt="Bookata"><span><i>-</i> Plan Lector</span></h1><p>Para colegios e institutos</p></div></div>
-    <div class="puertas"><button class="puerta p" type="button" data-a="${ABIERTO?'soyprofe':'pronto'}"><b>¿Eres profesor?</b><span>Crea la biblioteca de tu clase</span></button>
-    <button class="puerta a" type="button" data-a="${ABIERTO?'soyalumno':'pronto'}"><b>¿Eres alumno o alumna?</b><span>Entra con el código de tu clase</span></button></div>
-    ${ABIERTO?`${cinta}<div class="ej"><p>Es una demostración. Elige un curso y entra en una clase inventada:</p>${SALAS.map(([g,l])=>`<fieldset class="salas s${l.length}"><legend>${g}</legend>${l.map(([k,t,n,c])=>`<label style="--c:${c}"><input type="radio" name="sala" value="${k}"${k===ejCurso?' checked':''}><b>${t}</b><small>${n}</small></label>`).join('')}</fieldset>`).join('')}<button class="sec" type="button" data-a="ej" data-r="profe">Como profe</button><button class="sec" type="button" data-a="ej" data-r="alumno">Como alumno</button></div><p class="abookata">Lo que pruebes se queda en tu navegador. No escribas datos reales de alumnos.</p>`:''}<p class="abookata"><a href="/">Volver a Bookata</a></p>`
-  :v==='alumno'?`<form class="hoja" id="fcod"><h2>Escribe el código de tu clase</h2><p>Te lo da tu profe y es el mismo para toda la clase.</p><label class="lab" for="cod">Código</label><input class="field codigo" id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MONTALBAN-5A-123456"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar en la biblioteca</button>${volver}</div></form>`
-  :v==='profe'?`<div class="hoja"><h2>Tu clase</h2><p>Crea una biblioteca nueva o vuelve a la que ya tienes.</p><button class="btn" type="button" data-a="crear">Crear la biblioteca de mi clase</button><hr><form id="fcod"><label class="lab" for="cod">Ya la tengo: mi código de profe</label><input class="field codigo" id="cod" autocomplete="off" spellcheck="false" placeholder="MONTALBAN-5A-PROFE-…"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar</button>${volver}</div></form></div>`
-  :`<form class="hoja" id="fclase"><h2>Crea la biblioteca de tu clase</h2><p>Con estos datos preparamos las recomendaciones y el código de la clase.</p>
+    <div class="puertas"><button class="puerta p" type="button" data-a="${ABIERTO?'soyprofe':'pronto'}"><b>¿Eres profesor?</b><span>Crea la biblioteca de tu curso</span></button>
+    <button class="puerta a" type="button" data-a="${ABIERTO?'soyalumno':'pronto'}"><b>¿Eres alumno o alumna?</b><span>Entra con la contraseña de tu curso</span></button></div>
+    ${ABIERTO?`${presenta}<div class="ej"><p>Es una demostración. Elige un curso y entra en una clase inventada:</p>${SALAS.map(([g,l])=>`<fieldset class="salas s${l.length}"><legend>${g}</legend>${l.map(([k,t,n,c])=>`<label style="--c:${c}"><input type="radio" name="sala" value="${k}"${k===ejCurso?' checked':''}><b>${t}</b><small>${n}</small></label>`).join('')}</fieldset>`).join('')}<button class="sec" type="button" data-a="ej" data-r="profe">Como profe</button><button class="sec" type="button" data-a="ej" data-r="alumno">Como alumno</button></div><p class="abookata">Lo que pruebes se queda en tu navegador. No escribas datos reales de alumnos.</p>`:''}<p class="abookata"><a href="/">Volver a Bookata</a></p>`
+  :v==='alumno'?`<form class="hoja" id="fcod"><h2>Escribe la contraseña de la biblioteca de tu curso</h2><p>Te la tiene que pasar tu profe.</p><label class="lab" for="cod">Contraseña</label><input class="field codigo" id="cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej.: MONTALBAN-5187"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar</button>${volver}</div></form>`
+  :v==='profe'?`<div class="hoja"><button class="btn" type="button" data-a="crear">Crear la biblioteca virtual de mi curso</button><hr><form id="fcod"><label class="lab" for="cod">¿Ya la has creado? Escribe tu código de profe</label><input class="field codigo" id="cod" autocomplete="off" spellcheck="false"><p class="err" role="alert"></p><div class="acts"><button class="btn">Entrar</button>${volver}</div></form></div>`
+  :`<form class="hoja" id="fclase"><h2>Crea la biblioteca de tu curso</h2><p>Con estos datos preparamos las recomendaciones y la contraseña para tu alumnado.</p>
     <label class="lab" for="ncole">Nombre del cole o instituto</label><input class="field" id="ncole" maxlength="60" placeholder="Colegio Montalbán" required>
     <div class="dos"><div><label class="lab" for="ncurso">Curso</label><select class="field" id="ncurso">${CURSOS.map(c=>`<option value="${c.k}"${c.k==='p5'?' selected':''}>${c.t}</option>`).join('')}</select></div><div><label class="lab" for="ngrupo">Grupo</label><input class="field" id="ngrupo" maxlength="3" value="A"></div>
     <div><label class="lab" for="nmin">Edad de los más pequeños</label><input class="field" id="nmin" type="number" min="5" max="18" value="10" required></div><div><label class="lab" for="nmax">Edad de los mayores</label><input class="field" id="nmax" type="number" min="5" max="18" value="11" required></div></div>
@@ -93,7 +94,7 @@ const entrada=(v='inicio')=>{
 
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,err=t=>f.querySelector('.err').textContent=t;
-  if(f.id==='fcod'){const s=busca($('cod').value);if(!s)return err('No encontramos ese código. Revísalo letra por letra.');return entra(s)}
+  if(f.id==='fcod'){const s=busca($('cod').value);if(!s)return err(f.querySelector('[placeholder]')?'No encontramos esa contraseña. Revísala letra por letra.':'No encontramos ese código. Revísalo letra por letra.');return entra(s)}
   if(f.id==='fclase'){
     const cole=$('ncole').value.trim(),min=+$('nmin').value,max=+$('nmax').value;
     if(!cole)return err('Escribe el nombre del centro.');if(min>max)return err('Revisa las edades: la primera debe ser la menor.');
@@ -208,8 +209,8 @@ const panel=t=>{tab=t||tab;const c=C(),p=$('panel');p.hidden=false;nube(null);
   const seg=(a,id,txt,q='¿Seguro? Pulsa otra vez')=>`<button class="quiet mal" type="button" data-a="${a}" data-id="${esc(id)}">${duda===a+id?q:txt}</button>`;
   const H={
    avisos:()=>{const l=avisosLibros();return`<h2>Libros por revisar</h2><p>Las opiniones son frases ya escritas, así que no hace falta revisarlas.</p>${l.length?`<ul class="filas">${l.map(x=>{const b=c.fichas[x.id],q=c.resp.filter(r=>r.libro===x.id).map(r=>nombrePj(r.per)).join(' y ');return`<li>${cover(b)}<div class="t"><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><p>${esc(motivo(b))}. ${x.estado==='pend'?'La clase aún no lo ve':'La clase ya lo ve'}.${q?` Lo ha valorado ${esc(q)}.`:''}</p></div><div class="acts"><button class="btn si" type="button" data-a="valida" data-id="${esc(x.id)}">${x.estado==='pend'?'Colocar en la biblioteca':'Está bien'}</button><button class="sec" type="button" data-a="noval" data-id="${esc(x.id)}">${x.estado==='pend'?'No enseñarlo a la clase':'Quitar de la biblioteca'}</button></div></li>`}).join('')}</ul>`:'<p class="vacio">No hay libros pendientes.</p>'}`},
-   codigos:()=>`<h2>Códigos de ${esc(nomClase(c))}</h2><div class="claves"><div><h3>Código de la clase</h3><p>El mismo para todo el alumnado. Con él se ve la biblioteca y se añaden libros, sin decir quién es cada uno.</p><span class="clave">${c.codigo}</span><div class="acts"><button class="quiet" type="button" data-a="copia" data-t="${c.codigo}">Copiar</button>${seg('renueva',c.id,'Cambiar código','El actual dejará de servir. Pulsa otra vez')}</div></div><div><h3>Tu código de profe</h3><p>Guárdalo y no lo compartas: sirve para volver a entrar aquí.</p><span class="clave">${c.profe}</span><div class="acts"><button class="quiet" type="button" data-a="copia" data-t="${c.profe}">Copiar</button></div></div></div>
-     <button class="btn" type="button" data-a="imprime">Imprimir tarjetas con el código de la clase</button>`,
+   codigos:()=>`<h2>Códigos de ${esc(nomClase(c))}</h2><div class="claves"><div><h3>Contraseña de la biblioteca</h3><p>La misma para todo el alumnado. Con ella se ve la biblioteca y se añaden libros, sin decir quién es cada uno.</p><span class="clave">${c.codigo}</span><div class="acts"><button class="quiet" type="button" data-a="copia" data-t="${c.codigo}">Copiar</button>${seg('renueva',c.id,'Cambiar contraseña','El actual dejará de servir. Pulsa otra vez')}</div></div><div><h3>Tu código de profe</h3><p>Guárdalo y no lo compartas: sirve para volver a entrar aquí.</p><span class="clave">${c.profe}</span><div class="acts"><button class="quiet" type="button" data-a="copia" data-t="${c.profe}">Copiar</button></div></div></div>
+     <button class="btn" type="button" data-a="imprime">Imprimir tarjetas con la contraseña</button>`,
    respuestas:()=>{const l=Object.values(c.fichas).map(b=>[b,c.resp.filter(r=>r.libro===b.id)]).filter(x=>x[1].length);return`<h2>Lecturas de la clase</h2><p>Si alguien se equivoca, borra su valoración y podrá hacerla de nuevo.</p>${l.map(([b,q])=>`<details${abiertos.has(b.id)?' open':''} data-libro="${esc(b.id)}"><summary>${esc(b.title)}: ${lectores(q.length)}</summary>${publico(b.id)?'':`<p>La clase no ve este libro. <button class="quiet" type="button" data-a="valida" data-id="${esc(b.id)}">Validar para la clase</button></p>`}${q.map(r=>`<div class="fichita">${caraPj(r.per)}<div><h3>${esc(nombrePj(r.per))}, ${num(r.nota)}</h3>${r.op?`<p>${esc(r.op)}</p>`:''}<div class="acts">${seg('borraficha',r.id,'Borrar valoración','¿Seguro? Pulsa otra vez')}</div></div></div>`).join('')}</details>`).join('')||'<p class="vacio">Todavía no hay ninguna.</p>'}`},
    reco:()=>`<h2>Recomendaciones de los profes</h2><p>${c.reco.filter(Boolean).length} de 30 libros. Para añadir uno, búscalo desde la biblioteca.</p><button class="btn" type="button" data-a="busca">Buscar un libro</button><ul class="filas">${c.reco.filter(Boolean).map(id=>{const b=c.fichas[id];return`<li>${cover(b)}<div class="t"><h3>${esc(b.title)}</h3><p>${esc(b.author)}</p><p>${esc(motivo(b))}</p></div>${seg('quita',id,'Quitar')}</li>`}).join('')}</ul>`,
    datos:()=>`<h2>${esc(nomClase(c))}, ${esc(c.cole)}</h2><p>${esc(curso(c).t)}, de ${c.min} a ${c.max} años. Curso ${c.anio}.</p><hr><h3>Eliminar la clase</h3><p>Se borran la biblioteca, los códigos y todas las valoraciones. No se puede deshacer.</p>${seg('elimina',c.id,'Eliminar esta clase','Se borrará todo. Pulsa otra vez para confirmar')}`};
@@ -233,14 +234,14 @@ const A={
   pon:d=>ponNota(+d.n),afina:d=>ponNota(act.nota+d.d/10),tono:d=>{act.mio=1;ponTono(d.t)},
   panel:()=>{duda=null;panel('avisos')},biblio:()=>{$('panel').hidden=true;draw()},tab:d=>{duda=null;panel(d.t);$('panel').scrollTop=0},busca:()=>{$('panel').hidden=true;$('q').focus()},
   valida:d=>{const l=libro(d.id);l.estado='ok';delete l.rev;refresca();toast('Hecho: lo ve toda la clase.')},noval:d=>{libro(d.id).estado='no';refresca();toast('Hecho: la clase no lo verá.')},
-  copia:async d=>{try{await navigator.clipboard.writeText(d.t);toast('Código copiado.')}catch{toast(`Cópialo a mano: ${d.t}`)}},
-  renueva:d=>{if(segura('renueva',d.id)){C().codigo=nuevoCodigo(C());refresca();toast('Código nuevo creado. El anterior ya no sirve.')}},
+  copia:async d=>{try{await navigator.clipboard.writeText(d.t);toast('Copiado.')}catch{toast(`Cópialo a mano: ${d.t}`)}},
+  renueva:d=>{if(segura('renueva',d.id)){C().codigo=nuevoCodigo(C());refresca();toast('Contraseña nueva creada. La anterior ya no sirve.')}},
   borraficha:d=>{if(!segura('borraficha',d.id))return;const c=C();c.resp=c.resp.filter(r=>r.id!==d.id);c.libros=c.libros.filter(l=>c.resp.some(r=>r.libro===l.id));const y=$('panel').scrollTop;refresca();$('panel').scrollTop=y;toast('Valoración borrada.')},
   quita:d=>{const c=C(),i=c.reco.indexOf(d.id),lo=c.resp.some(r=>r.libro===d.id);if(!dlg.open&&!segura('quita',d.id))return;
     if(i>=0){c.reco[i]=null;if(lo&&!libro(d.id))c.libros.push({id:d.id,estado:'ok'})}else if(libro(d.id))libro(d.id).estado='no';
     dlg.close();refresca();toast(i<0?'Retirado de la biblioteca de la clase.':lo?'Quitado. Como ya lo han leído, pasa a las lecturas de la clase.':'Quitado de las recomendaciones.')},
   elimina:d=>{if(!segura('elimina',d.id))return;st.clases=st.clases.filter(c=>c.id!==d.id);keep();salir()},
-  imprime:()=>{const c=C();$('carnes').innerHTML=`<div><p>Biblioteca de ${esc(nomClase(c))}, ${esc(c.cole)}</p><b>Código de la clase</b><code>${c.codigo}</code></div>`.repeat(10);print()}
+  imprime:()=>{const c=C();$('carnes').innerHTML=`<div><p>Biblioteca de ${esc(nomClase(c))}, ${esc(c.cole)}</p><b>Contraseña de la biblioteca</b><code>${c.codigo}</code></div>`.repeat(10);print()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)return A[b.dataset.a]?.(b.dataset);if(!e.target.closest('.find'))$('res').hidden=true});
 document.addEventListener('keydown',e=>{

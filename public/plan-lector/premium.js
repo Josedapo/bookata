@@ -33,7 +33,6 @@ const hall='<img class="pposter" src="premium/escaparate-6.webp" alt="Entrada de
 const poster='<img class="pposter" src="premium/poster-5b.webp" alt="Un grupo de niños sonríe en clase con un póster titulado «Lo que hemos leído en 5.º Primaria», con la biblioteca virtual llena de libros" width="1400" height="1050" loading="lazy">';
 const escenas=`<ul class="pesc">${[['p1','1.º Primaria','Bosque y selva'],['p2','2.º Primaria','Fondo del mar'],['p3','3.º Primaria','Barco pirata'],['p4','4.º Primaria','Cocina de campo'],['p5','5.º Primaria','Nave espacial'],['p6','6.º Primaria','Castillo medieval'],['s1','1.º ESO','Nueva York'],['s2','2.º ESO','Videoclub de los 80'],['s3','3.º ESO','Orient Express'],['s4','4.º ESO','Calles de Tokio'],['b1','1.º Bach.','Café literario de París'],['b2','2.º Bach.','Biblioteca y observatorio']].map(([k,t,n])=>`<li>${mini(k,n)}<span>${t}</span></li>`).join('')}</ul>`;
 
-export const cinta='<button class="pcinta" type="button" data-a="premium"><span><b>Plan Premium para todo el centro</b><small>Doce bibliotecas por 99 € al año</small></span><i>Ver el plan</i></button>';
 export const seccion=`<section class="prem" id="premium" aria-labelledby="ptit"><div class="ptoldo" aria-hidden="true"></div><div class="pcaja">
   <div class="pcabe"><h2 id="ptit" tabindex="-1">Plan Premium <span>(99 €/año para TODO el centro)</span></h2>
     <p>Empieza gratis con tu clase. Si te funciona, llévalo a todo el colegio: sale a menos de 9 € al año por curso.</p></div>
