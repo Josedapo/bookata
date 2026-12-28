@@ -105,7 +105,7 @@ body[data-nivel] .btn:not(.sol,.si):hover{background:var(--azul);filter:brightne
 .codigo::placeholder{font-family:Nunito,sans-serif;font-weight:400;font-size:18px;letter-spacing:0;text-transform:none;opacity:.38}
 /* Presentación de la portada (presenta.js) */
 .quees{display:grid;grid-template-columns:1fr 1.05fr;background:var(--ink);color:#fff;border-radius:26px;overflow:hidden}
-.qtexto{padding:clamp(24px,4vw,44px);align-self:center}.qtexto h2{font-size:clamp(30px,4vw,44px);text-wrap:balance}.qtexto p{margin:16px 0 0;font-size:19px}.qtexto .qlema{font:500 clamp(21px,2.3vw,25px)/1.25 var(--tit);color:var(--sol)}
+.qtexto{padding:clamp(24px,4vw,44px);align-self:center}.qtexto h2{font-size:clamp(30px,4vw,44px);text-wrap:balance}.qtexto p{margin:16px 0 0;font-size:19px}.qtexto p{text-wrap:pretty}.qtexto .qlema{text-wrap:balance;font:500 clamp(21px,2.3vw,25px)/1.25 var(--tit);color:var(--sol)}
 .qvista{position:relative;min-height:100%;aspect-ratio:560/443;overflow:hidden}.qvista figure{position:absolute;inset:0;margin:0;opacity:0;animation:qpasa 25s calc(var(--i)*5s) infinite}.qvista img{width:100%;height:100%;object-fit:cover;display:block}
 .qvista figcaption{position:absolute;left:14px;bottom:14px;background:#fff;color:var(--ink);padding:7px 14px;border-radius:12px;font-size:16px}
 .qvista figure:first-child{animation-name:qpasa1}
